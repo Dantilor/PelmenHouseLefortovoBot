@@ -1,3 +1,13 @@
+/*
+  Содержимое витрины «Пельмень Хаус».
+  Меняйте этот файл, чтобы обновить меню, цены и акции.
+  После правок опубликуйте папку dist/ на статический хостинг (см. README.md).
+
+  Картинки блюд лежат в assets/<id>.webp — имя файла совпадает с id позиции.
+  Акции могут ссылаться на ./assets/... или оставить image пустым.
+*/
+
+/** Адрес, часы и внешние ссылки кафе */
 export const cafe = {
   address: 'Красноказарменная, 15к1',
   fullAddress: 'Москва, Красноказарменная улица, 15, корпус 1, этаж 1',
@@ -10,6 +20,7 @@ export const cafe = {
   source: 'https://yandex.com/maps/org/pelmen_house/65943987479/menu/',
 };
 
+/** Подписи категорий в меню */
 export const categories = {
   all: 'Всё меню',
   pelmeni: 'Пельмени',
@@ -20,6 +31,11 @@ export const categories = {
   sweet: 'Завтраки',
 };
 
+/**
+ * Позиции меню.
+ * id — ключ картинки assets/<id>.webp
+ * price — цена в рублях
+ */
 export const menu = [
   { id: 'classic', category: 'pelmeni', title: 'Классика жанра', caption: 'Пельмени с говядиной и свининой', price: 360 },
   { id: 'lunch', category: 'lunch', title: 'Из курятника', caption: 'Комбо с куриным бульоном и пельменями', price: 399 },
@@ -40,23 +56,61 @@ export const menu = [
   { id: 'two', category: 'lunch', title: 'Сет на двоих S', caption: 'Сет на двоих из меню кафе', price: 1299 },
 ];
 
+/**
+ * Акции на витрине.
+ * state: 'published' — показывать, 'draft' — скрыть.
+ * startsAt / endsAt — ISO UTC, пустая строка = без ограничения.
+ * code — общий промокод для кассы (не персональный).
+ * action: '' или 'game-night' (кнопка к колоде «Игры за столом»).
+ * image: '' или './assets/имя.webp'
+ *
+ * Перед показом гостям согласуйте условия и промокоды с кассой.
+ */
+export const offers = [
+  {
+    id: 'first-visit', title: 'Первый визит', audience: 'all', theme: 'orange',
+    benefit: 'Купон для гостя', description: 'Откройте купон и покажите код на кассе.',
+    code: 'ПЕРВЫЙ', state: 'published', startsAt: '', endsAt: '', image: '', action: '',
+  },
+  {
+    id: 'student-break', title: 'Студенческая перемена', audience: 'student', theme: 'orange',
+    benefit: 'Морс в подарок', description: 'В будни с 12:00 до 16:00 при покупке комбо. Покажи студенческий и код на кассе.',
+    code: 'ПЕРЕМЕНА', state: 'published', startsAt: '', endsAt: '', image: './assets/venue1.webp', action: '',
+  },
+  {
+    id: 'neighbor-dinner', title: 'Соседский ужин', audience: 'neighbor', theme: 'butter',
+    benefit: '−10% навынос', description: 'Для жильцов дома на Красноказарменной, 15к1. Покажи код на кассе после 18:00.',
+    code: 'СОСЕД', state: 'published', startsAt: '', endsAt: '', image: '', action: '',
+  },
+  {
+    id: 'two-mors', title: 'Зови на пельмени', audience: 'all', theme: 'cocoa',
+    benefit: 'Два морса в подарок', description: 'При покупке сета на двоих. Покажи код на кассе вместе с заказом.',
+    code: 'НА-ДВОИХ', state: 'published', startsAt: '', endsAt: '', image: '', action: '',
+  },
+  {
+    id: 'game-break', title: 'Игровая пауза', audience: 'all', theme: 'cocoa',
+    benefit: 'Задание для всей компании',
+    description: 'Пока ждёте заказ, вытяните карточку и сыграйте прямо за столом. Продолжить можно в GameNight Host в Telegram.',
+    code: '', state: 'published', startsAt: '', endsAt: '', image: '', action: 'game-night',
+  },
+];
+
+/** Нижняя и верхняя навигация витрины */
 export const tabs = [
-  ['home', 'Главная', 'home'], ['menu', 'Меню', 'menu'],
-  ['offers', 'Акции', 'ticket'], ['club', 'Клуб', 'club'],
+  ['home', 'Главная', 'home'],
+  ['menu', 'Меню', 'menu'],
+  ['offers', 'Акции', 'ticket'],
 ];
 
 const paths = {
   home: '<path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/>',
   menu: '<path d="M3 12h18a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8ZM7 9c-1-1 1-2 0-4m5 4c-1-1 1-2 0-4m5 4c-1-1 1-2 0-4"/>',
   ticket: '<path d="M4 6h16a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V17a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.5a2.5 2.5 0 0 0 0-5V7a1 1 0 0 1 1-1Z"/><path d="M15 6v2m0 3v2m0 3v2"/>',
-  club: '<path d="m12 2 2.7 5.7 6.3.9-4.6 4.5 1.1 6.3-5.5-3-5.5 3 1.1-6.3L3 8.6l6.3-.9L12 2Z"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
   north: '<path d="M6 18 18 6M7 6h11v11"/>',
   chevron: '<path d="m9 6 6 6-6 6"/>',
   pin: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  bell: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
-  heart: '<path d="M20.8 5.9a5.1 5.1 0 0 0-7.2 0L12 7.4l-1.6-1.5a5.1 5.1 0 0 0-7.2 7.2L12 22l8.8-8.9a5.1 5.1 0 0 0 0-7.2Z"/>',
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
   dice: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" stroke-width="3"/>',
@@ -68,7 +122,6 @@ const paths = {
   copy: '<rect x="7" y="7" width="13" height="13" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/>',
   dumpling: '<path d="M3 15C4 10 7 6 12 6c4 0 5 3 8 6 2 2 1 5-1 6-5 3-12 2-15 0-1-1-1-2-1-3Z"/><path d="M6 14c2 1 4 0 5-2 2 2 4 2 6 0"/>',
   refresh: '<path d="M20 7v5h-5m4.5-.7a8 8 0 1 0-1.6 6.2"/>',
-  qr: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h3v3h3v3m-6 0v-3m6-3v-2m-9-9v2m0 6h4M4 12h3m5 7v2"/>',
 };
 
 export function icon(name, size = 22) {

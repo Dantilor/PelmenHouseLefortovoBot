@@ -32,7 +32,7 @@ export function createTableDeck() {
 }
 
 function gameNightLink(className) {
-  return `<a class="${className}" href="${gameNightBot}" target="_blank" rel="noopener noreferrer" data-external>Открыть GameNight Host ${icon('north', 18)}</a>`;
+  return `<a class="${className}" href="${gameNightBot}" target="_blank" rel="noopener noreferrer">Открыть GameNight Host ${icon('north', 18)}</a>`;
 }
 
 export function gameCardFaces(card, animate = false) {

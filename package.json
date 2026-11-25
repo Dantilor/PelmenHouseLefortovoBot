@@ -1,12 +1,11 @@
 {
   "name": "pelmen-house-lefortovo",
   "private": true,
-  "version": "1.3.0",
+  "version": "2.0.0-static",
   "type": "module",
-  "engines": { "node": ">=24" },
+  "description": "Статическая витрина «Пельмень Хаус» для Telegram и браузера",
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.mjs",
-    "test": "node scripts/smoke-test.mjs",
-    "test:ui": "node scripts/ui-check.mjs"
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/check-static.mjs"
   }
 }
