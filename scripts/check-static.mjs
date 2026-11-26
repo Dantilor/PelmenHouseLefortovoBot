@@ -33,8 +33,11 @@ function walk(dir) {
 for (const file of ['content.js', 'core.js', 'app.js', 'lunch.js', 'game-night.js', 'index.html', 'styles.css', 'game-night.css']) {
   check(`файл dist/${file}`, existsSync(join(dist, file)));
 }
+check('workflow GitHub Pages', existsSync(join(root, '.github/workflows/pages.yml')));
 check('панель admin отсутствует', !existsSync(join(dist, 'admin')));
 check('pickup-модули отсутствуют', !existsSync(join(dist, 'pickup-ui.js')) && !existsSync(join(dist, 'pickup.css')));
+const indexHtml = readFileSync(join(dist, 'index.html'), 'utf8');
+check('index задаёт base для подпапки', /document\.write\('<base href="'/.test(indexHtml));
 
 for (const file of walk(dist).filter(path => /\.(js|html|css)$/.test(path))) {
   const text = readFileSync(file, 'utf8');
@@ -59,10 +62,9 @@ for (const dish of content.menu) {
 }
 check('шрифты локальные', existsSync(join(dist, 'assets', 'fonts.css')) && existsSync(join(dist, 'assets', 'rubik-cyrillic.woff2')));
 
-const html = readFileSync(join(dist, 'index.html'), 'utf8');
-check('нет Telegram WebApp SDK', !html.includes('telegram-web-app.js'));
-check('нет сторонних скриптов в index.html', ![...html.matchAll(/<script[^>]+src=["']([^"']+)/g)].some(([, src]) => /^https?:/i.test(src)));
-check('нет сторонних стилей в index.html', ![...html.matchAll(/<link[^>]+href=["']([^"']+)/g)].some(([, href]) => /^https?:/i.test(href)));
+check('нет Telegram WebApp SDK', !indexHtml.includes('telegram-web-app.js'));
+check('нет сторонних скриптов в index.html', ![...indexHtml.matchAll(/<script[^>]+src=["']([^"']+)/g)].some(([, src]) => /^https?:/i.test(src)));
+check('нет сторонних стилей в index.html', ![...indexHtml.matchAll(/<link[^>]+href=["']([^"']+)/g)].some(([, href]) => /^https?:/i.test(href)));
 
 const server = spawn(process.execPath, ['scripts/serve.mjs'], { cwd: root, env: { ...process.env, PORT: String(port) }, stdio: ['ignore', 'pipe', 'inherit'] });
 await new Promise((resolve, reject) => {
@@ -132,15 +134,53 @@ if (edgePath) {
   check('нет ошибок JS', events.length === 0, events.join('; '));
   const fragmentSent = requests.some(url => url.includes('#') && new URL(url).hash);
   check('фрагмент URL не уходит в HTTP-запросах', !fragmentSent, requests.filter(u => u.includes('#')).join(', '));
+
+  // Подпапка как на GitHub Pages: /pelmen-house/
+  server.kill();
+  await new Promise(r => setTimeout(r, 400));
+  const subPort = port + 1;
+  const subBase = `http://127.0.0.1:${subPort}`;
+  const subPrefix = '/pelmen-house';
+  const subServer = spawn(process.execPath, ['scripts/serve.mjs'], {
+    cwd: root, env: { ...process.env, PORT: String(subPort), BASE_PATH: subPrefix }, stdio: ['ignore', 'pipe', 'inherit'],
+  });
+  await new Promise((resolve, reject) => {
+    subServer.stdout.on('data', chunk => { if (String(chunk).includes('витрина')) resolve(); });
+    subServer.on('exit', code => reject(new Error('сервер подпапки: ' + code)));
+    setTimeout(() => reject(new Error('таймаут подпапки')), 5000);
+  });
+  requests.length = 0; events.length = 0;
+  await send('Page.navigate', { url: subBase + subPrefix });
+  await new Promise(r => setTimeout(r, 1500));
+  const redirected = await send('Runtime.evaluate', { expression: 'location.pathname + "|" + (document.querySelector("base")?.href || "") + "|" + (document.querySelector("h1")?.innerText || "")', returnByValue: true });
+  const [subPath, subHref, subTitle] = String(redirected.result.value).split('|');
+  check('подпапка: редирект на завершающий слэш', subPath === subPrefix + '/', subPath);
+  check('подпапка: base указывает на /pelmen-house/', subHref.includes(subPrefix + '/'), subHref);
+  check('подпапка: главная отрисована', subTitle.includes('Горячая'), subTitle);
+  const hero = await send('Runtime.evaluate', { expression: 'document.querySelector(".hero-food")?.currentSrc || document.querySelector(".hero-food")?.src || ""', returnByValue: true });
+  check('подпапка: картинка героя из /pelmen-house/assets/', String(hero.result.value).includes(subPrefix + '/assets/hero-pelmeni.webp'), hero.result.value);
+  await send('Page.navigate', { url: subBase + subPrefix + '/#menu' });
+  await new Promise(r => setTimeout(r, 900));
+  const menuOk = await send('Runtime.evaluate', { expression: 'location.hash === "#menu" && !!document.querySelector("#menu-results .product")', returnByValue: true });
+  check('подпапка: переход в меню', menuOk.result.value === true);
+  const subForeign = [...new Set(requests)].filter(url => {
+    if (url.startsWith(subBase) || url.startsWith('data:') || url.startsWith('blob:') || url.startsWith('about:')) return false;
+    try { return !allowedExternalHosts.has(new URL(url).hostname.replace(/^www\./, '')); }
+    catch { return true; }
+  });
+  check('подпапка: нет чужих сетевых запросов', subForeign.length === 0, subForeign.join(', '));
+  check('подпапка: нет ошибок JS', events.length === 0, events.join('; '));
+  subServer.kill();
+
   ws.close();
   edge.kill();
   await new Promise(r => setTimeout(r, 400));
   try { rmSync(profile, { recursive: true, force: true }); } catch { /* временная папка */ }
 } else {
   console.log('SKIP браузерная проверка сети: Edge/Chrome не найден');
+  server.kill();
 }
 
-server.kill();
 await new Promise(r => setTimeout(r, 300));
 console.log(`\nПройдено: ${passed}. Ошибок: ${failures.length}`);
 if (failures.length) {

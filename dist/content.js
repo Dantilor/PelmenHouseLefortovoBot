@@ -4,7 +4,7 @@
   После правок опубликуйте папку dist/ на статический хостинг (см. README.md).
 
   Картинки блюд лежат в assets/<id>.webp — имя файла совпадает с id позиции.
-  Акции могут ссылаться на ./assets/... или оставить image пустым.
+  Акции могут ссылаться на assets/... или оставить image пустым.
 */
 
 /** Адрес, часы и внешние ссылки кафе */
@@ -62,7 +62,7 @@ export const menu = [
  * startsAt / endsAt — ISO UTC, пустая строка = без ограничения.
  * code — общий промокод для кассы (не персональный).
  * action: '' или 'game-night' (кнопка к колоде «Игры за столом»).
- * image: '' или './assets/имя.webp'
+ * image: '' или 'assets/имя.webp'
  *
  * Перед показом гостям согласуйте условия и промокоды с кассой.
  */
@@ -75,7 +75,7 @@ export const offers = [
   {
     id: 'student-break', title: 'Студенческая перемена', audience: 'student', theme: 'orange',
     benefit: 'Морс в подарок', description: 'В будни с 12:00 до 16:00 при покупке комбо. Покажи студенческий и код на кассе.',
-    code: 'ПЕРЕМЕНА', state: 'published', startsAt: '', endsAt: '', image: './assets/venue1.webp', action: '',
+    code: 'ПЕРЕМЕНА', state: 'published', startsAt: '', endsAt: '', image: 'assets/venue1.webp', action: '',
   },
   {
     id: 'neighbor-dinner', title: 'Соседский ужин', audience: 'neighbor', theme: 'butter',

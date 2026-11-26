@@ -60,12 +60,21 @@ npm run check
 
 Бот нужен только как оболочка запуска. Токен бота витрине не передаётся и сервером не хранится: сервера приложения нет.
 
-### Вариант B. GitHub Pages
+### Вариант B. GitHub Pages (рекомендуется для этой ветки)
 
-1. В настройках репозитория включите Pages.
-2. Source: Deploy from a branch, папка `/docs` **или** GitHub Action, копирующий `dist`.
-3. Получите `https://<user>.github.io/<repo>/`.
-4. Тот же URL задайте в BotFather.
+В репозитории уже есть workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml): он публикует содержимое `dist/` через `upload-pages-artifact` и `deploy-pages`.
+
+1. Создайте отдельный репозиторий кафе на GitHub и добавьте remote:
+   ```bash
+   git remote add origin https://github.com/<владелец>/<репозиторий>.git
+   git push -u origin main
+   ```
+   Ветку `full-app`, `.env` и `data/` на GitHub не отправляйте.
+2. Settings → Pages → **Source: GitHub Actions**.
+3. Дождитесь workflow **Deploy GitHub Pages**.
+4. Адрес вида `https://<владелец>.github.io/<репозиторий>/` укажите в BotFather.
+
+Витрина сама выставляет `<base href="/<репозиторий>/">`, поэтому картинки, шрифты и экраны работают из подпапки.
 
 ### Вариант C. Timeweb / любой статический хостинг
 

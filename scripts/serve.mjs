@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('../dist', import.meta.url)));
 const port = Number(process.env.PORT || 8080);
+// Для проверки GitHub Pages: BASE_PATH=/имя-репозитория  (без завершающего слэша)
+const basePath = (process.env.BASE_PATH || '').replace(/\/+$/, '');
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8', '.webp': 'image/webp',
@@ -14,7 +16,21 @@ const mime = {
 createServer(async (request, response) => {
   try {
     const url = new URL(request.url, 'http://127.0.0.1');
-    const name = decodeURIComponent(url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);
+    let pathname = decodeURIComponent(url.pathname);
+    if (basePath) {
+      if (pathname === basePath) {
+        response.writeHead(308, { Location: basePath + '/' + url.search });
+        response.end();
+        return;
+      }
+      if (!pathname.startsWith(basePath + '/') && pathname !== basePath) {
+        response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        response.end('Не найдено');
+        return;
+      }
+      pathname = pathname.slice(basePath.length) || '/';
+    }
+    const name = pathname.endsWith('/') ? pathname + 'index.html' : pathname;
     const file = resolve(root, '.' + name);
     const type = mime[extname(file)];
     if (!file.startsWith(root + sep) || !type) {
@@ -34,5 +50,6 @@ createServer(async (request, response) => {
     response.end(error.code === 'ENOENT' ? 'Не найдено' : 'Ошибка сервера');
   }
 }).listen(port, '127.0.0.1', () => {
-  console.log(`Статическая витрина: http://127.0.0.1:${port}/`);
+  const prefix = basePath || '';
+  console.log(`Статическая витрина: http://127.0.0.1:${port}${prefix}/`);
 });

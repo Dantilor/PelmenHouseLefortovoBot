@@ -19,12 +19,25 @@ export const safeId = value => typeof value === 'string' && /^[a-z0-9-]{1,48}$/.
 export const audienceName = value => Object.hasOwn(audiences, value) ? audiences[value] : audiences.all;
 export const safeTheme = value => Object.hasOwn(themes, value) ? value : 'orange';
 
+/** Каталог сайта с учётом подпапки GitHub Pages (/repo/) или корня (/). */
+export function siteBasePath(pathname = location.pathname) {
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts.length && /\.[a-z0-9]+$/i.test(parts.at(-1))) parts.pop();
+  return parts.length ? `/${parts.join('/')}/` : '/';
+}
+
 /** Ссылка на экран витрины. Хэш остаётся только в браузере и не уходит на сервер. */
 export function pageLink(webBase, route) {
   const link = new URL(webBase);
+  link.pathname = siteBasePath(link.pathname);
   link.search = '';
   link.hash = route;
   return link.href;
+}
+
+/** Путь к файлу относительно базы сайта (картинки, шрифты). */
+export function assetUrl(path) {
+  return String(path || '').replace(/^\.\//, '');
 }
 
 export function startRoute(value) {
@@ -40,7 +53,8 @@ export function startRoute(value) {
 
 export function mediaSource(value) {
   if (typeof value !== 'string') return '';
-  if (/^(?:\.\/assets\/[a-z0-9-]+\.webp)$/.test(value)) return value;
+  const path = value.replace(/^\.\//, '');
+  if (/^assets\/[a-z0-9-]+\.webp$/.test(path)) return path;
   return '';
 }
 

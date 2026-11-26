@@ -2,22 +2,31 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <!-- База для GitHub Pages в подпапке /имя-репозитория/ и для локального корня /. -->
+  <script>
+    (function () {
+      var parts = location.pathname.split('/').filter(Boolean);
+      if (parts.length && /\.[a-z0-9]+$/i.test(parts[parts.length - 1])) parts.pop();
+      var href = parts.length ? '/' + parts.join('/') + '/' : '/';
+      document.write('<base href="' + href + '">');
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f9eddf">
   <meta name="description" content="Меню и акции «Пельмень Хаус» в Лефортове. Красноказарменная улица, 15, корпус 1.">
   <title>Пельмень Хаус · Лефортово</title>
-  <link rel="icon" href="./assets/logo.webp" type="image/webp">
-  <link rel="stylesheet" href="./assets/fonts.css">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./game-night.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="game-night.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a href="#home" class="brand" aria-label="Пельмень Хаус, главная">
-        <img src="./assets/logo.webp" width="48" height="48" alt="">
+        <img src="assets/logo.webp" width="48" height="48" alt="">
         <span>пельмень<br>хаус<span class="brand-dot">.</span></span>
       </a>
       <nav class="desktop-nav" aria-label="Разделы"></nav>

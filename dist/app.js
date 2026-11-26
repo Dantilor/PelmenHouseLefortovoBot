@@ -1,5 +1,6 @@
 import {
-  audienceName, audiences, escapeHtml as h, isLive, mediaSource, money, pageLink, safeId, safeTheme, shortDate, startRoute,
+  assetUrl, audienceName, audiences, escapeHtml as h, isLive, mediaSource, money, pageLink, safeId, safeTheme,
+  shortDate, siteBasePath, startRoute,
 } from './core.js';
 import { cafe, categories, icon, menu, offers as contentOffers, tabs } from './content.js';
 import { defaultLunchRoute, lunchBudgets, lunchRoute, selectLunch } from './lunch.js';
@@ -49,7 +50,7 @@ function sectionHeader(title, link = '') {
 function productCard(dish, index = 0) {
   return `<article class="product">
     <button type="button" class="product-open" data-action="dish" data-value="${dish.id}" aria-label="${h(dish.title)}, ${money(dish.price)}">
-      <span class="product-image"><img src="./assets/${dish.id}.webp" alt="" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async"></span>
+      <span class="product-image"><img src="${assetUrl('assets/' + dish.id + '.webp')}" alt="" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async"></span>
       <span class="product-body">
         <span class="product-name">${h(dish.title)}</span>
         <span class="product-description">${h(dish.caption)}</span>
@@ -86,7 +87,7 @@ function home() {
       <p>Пельмени, комбо и ягодный морс<br class="desktop-break"> в двух шагах от МЭИ.</p>
     </div>
     <div class="hero-art">
-      <img class="hero-food" src="./assets/hero-pelmeni.webp" alt="Горячие пельмени со сметаной и укропом навынос" fetchpriority="high" width="1152" height="768">
+      <img class="hero-food" src="${assetUrl('assets/hero-pelmeni.webp')}" alt="Горячие пельмени со сметаной и укропом навынос" fetchpriority="high" width="1152" height="768">
       <div class="hero-heat" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
     <div class="hero-actions">${navLink(defaultLunchRoute, 'Обед до 400 ₽', 'btn btn-dark hero-lunch', false)}</div>
@@ -148,7 +149,7 @@ function menuPage() {
 
 function lunchItem(dish) {
   return `<button type="button" class="lunch-item" data-action="dish" data-value="${dish.id}">
-    <img src="./assets/${dish.id}.webp" alt="" width="180" height="135">
+    <img src="${assetUrl('assets/' + dish.id + '.webp')}" alt="" width="180" height="135">
     <span><strong>${h(dish.title)}</strong><small>${money(dish.price)}</small></span>
     ${icon('chevron', 18)}</button>`;
 }
@@ -259,7 +260,7 @@ function openSheet(name, title, content, image = '', value = '') {
   sheet.dataset.kind = name;
   sheetContent.innerHTML = `<div class="sheet-grip"></div>
     <button type="button" class="sheet-close icon-btn" data-action="close" aria-label="Закрыть">${icon('close')}</button>
-    ${name === 'offer' ? '<div class="brand coupon-brand" aria-hidden="true"><img src="./assets/logo.webp" alt="" width="46" height="46"><span>пельмень<br>хаус</span></div>' : ''}
+    ${name === 'offer' ? `<div class="brand coupon-brand" aria-hidden="true"><img src="${assetUrl('assets/logo.webp')}" alt="" width="46" height="46"><span>пельмень<br>хаус</span></div>` : ''}
     ${image ? `<div class="sheet-image"><img src="${h(image)}" alt=""></div>` : ''}
     <div class="sheet-inner"><h2 id="sheet-title">${title}</h2>${content}</div>`;
   if (!sheet.open) sheet.showModal();
@@ -271,7 +272,8 @@ function showDish(id) {
   const dish = menu.find(item => item.id === id);
   if (!dish) return;
   openSheet('dish', h(dish.title), `<p class="sheet-copy">${h(dish.caption)}</p><strong class="sheet-price">${money(dish.price)}</strong>
-    <div class="sheet-actions">${externalLink(cafe.order, 'Заказать на сайте', 'btn btn-dark')}</div>`, `./assets/${id}.webp`, id);
+    <div class="sheet-actions">${externalLink(cafe.order, 'Заказать на сайте', 'btn btn-dark')}</div>`,
+    assetUrl('assets/' + id + '.webp'), id);
 }
 
 function offerTerms(offer) {
@@ -289,7 +291,7 @@ function showOffer(id) {
   const image = mediaSource(offer.image);
   openSheet('offer', h(offer.title), `${offer.audience !== 'all' || terms ? `<div class="sheet-meta"><span>${audienceName(offer.audience)}</span>${terms ? `<span>${terms}</span>` : ''}</div>` : ''}
     <div class="coupon-ticket ${image ? 'coupon-ticket-photo' : ''}">
-      <img src="${h(image || './assets/coupon-pelmen.webp')}" alt="" decoding="async">
+      <img src="${h(image || assetUrl('assets/coupon-pelmen.webp'))}" alt="" decoding="async">
       <strong>${h(offer.benefit)}</strong>
     </div>
     <p class="sheet-copy">${h(offer.description)}</p>
@@ -307,7 +309,7 @@ function showLocation() {
     <div class="location-details"><p>${icon('clock', 21)}<span><strong>${currentHours()}</strong><br>Ежедневно ${cafe.hours}</span></p>
     <a href="${cafe.phoneLink}">${icon('phone', 21)}${cafe.phone}</a></div>
     <div class="sheet-actions">${externalLink(cafe.directions, 'Пеший маршрут', 'btn btn-dark')}
-    ${externalLink(cafe.map, 'На карте', 'btn btn-outline')}</div>`, './assets/venue2.webp');
+    ${externalLink(cafe.map, 'На карте', 'btn btn-outline')}</div>`, assetUrl('assets/venue2.webp'));
 }
 
 const moods = {
@@ -325,7 +327,7 @@ function showPicker(mood = '') {
   openSheet('picker', 'Что по настроению?', `<p class="sheet-copy">Выбери, чего хочется сейчас.</p>
     ${chips(Object.fromEntries(Object.entries(moods).map(([id, mood]) => [id, mood.label])), mood, 'mood', 'Настроение')}
     ${result ? `<button type="button" class="picker-result" data-action="dish" data-value="${result.id}">
-      <img src="./assets/${result.id}.webp" alt=""><span><strong>${h(result.title)}</strong><span>${money(result.price)}</span></span>${icon('arrow', 23)}</button>` : ''}`);
+      <img src="${assetUrl('assets/' + result.id + '.webp')}" alt=""><span><strong>${h(result.title)}</strong><span>${money(result.price)}</span></span>${icon('arrow', 23)}</button>` : ''}`);
 }
 
 async function copy(text) {
@@ -475,6 +477,7 @@ if (initialStart && !hasAppHash) {
 if (startParam) {
   const clean = new URL(location.href);
   clean.searchParams.delete('tgWebAppStartParam');
+  clean.pathname = siteBasePath(clean.pathname);
   history.replaceState(null, '', clean.pathname + clean.search + clean.hash);
 }
 window.addEventListener('hashchange', route);
