@@ -10,7 +10,7 @@ const basePath = (process.env.BASE_PATH || '').replace(/\/+$/, '');
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8', '.webp': 'image/webp',
-  '.woff2': 'font/woff2', '.json': 'application/json; charset=utf-8', '.png': 'image/png',
+  '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json; charset=utf-8', '.png': 'image/png',
 };
 
 createServer(async (request, response) => {

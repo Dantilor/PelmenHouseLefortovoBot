@@ -46,7 +46,7 @@ export function startRoute(value) {
   if (['menu', 'game-night'].includes(page) && !first) return page;
   if (page === 'offers' && Object.hasOwn(audiences, first) && !second) return 'offers/' + first;
   if (page === 'offer' && safeId(first) && !second) return 'offer/' + first;
-  if (page === 'lunch' && /^\d{3}$/.test(first || '') && ['drink', 'meal'].includes(second)
+  if (page === 'lunch' && /^\d{3}$/.test(first || '') && ['drink', 'meal', 'combo'].includes(second)
     && items.length <= 2 && items.every(safeId)) return [page, first, second, ...items].join('/');
   return '';
 }

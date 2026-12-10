@@ -1,10 +1,11 @@
 import {
   assetUrl, audienceName, audiences, escapeHtml as h, isLive, mediaSource, money, pageLink, safeId, safeTheme,
   shortDate, siteBasePath, startRoute,
-} from './core.js';
-import { cafe, categories, icon, menu, offers as contentOffers, tabs } from './content.js';
-import { defaultLunchRoute, lunchBudgets, lunchRoute, selectLunch } from './lunch.js';
-import { createTableDeck, gameCardFaces, gameNightPage, gameNightTile } from './game-night.js';
+} from './core.js?v=20261210';
+import { cafe, categories, icon, menu, offers as contentOffers, tabs } from './content.js?v=20261210';
+import { createPicker, moods } from './picker.js?v=20261210';
+import { defaultLunchRoute, lunchBudgets, lunchRoute, selectLunch } from './lunch.js?v=20261210';
+import { createTableDeck, gameCardFaces, gameNightPage, gameNightTile } from './game-night.js?v=20261210';
 
 const main = document.querySelector('#main');
 const sheet = document.querySelector('#sheet');
@@ -12,13 +13,21 @@ const sheetContent = document.querySelector('#sheet-content');
 const footer = document.querySelector('#footer');
 const toast = document.querySelector('#toast');
 const tableDeck = createTableDeck();
+const picker = createPicker();
+let pickerMood = 'any';
+let pickerBudget = 0;
+let pickerDraw;
+const sheetTrail = [];
+const routeTrail = [];
+let lastRoute = '';
+let returning = false;
 const state = {
   tab: 'home', category: 'all', query: '', audience: 'all',
   offers: contentOffers.filter(offer => safeId(offer.id) && isLive(offer)),
   pickerResult: null, lunch: selectLunch(),
 };
 
-const featured = ['classic', 'lunch', 'deer'].map(id => menu.find(dish => dish.id === id));
+const featured = ['value-combo', 'lunch', 'bright-combo'].map(id => menu.find(dish => dish.id === id));
 const moscowTime = new Intl.DateTimeFormat('ru-RU', {
   hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Moscow',
 });
@@ -47,14 +56,20 @@ function sectionHeader(title, link = '') {
   return `<div class="section-heading"><h2>${title}</h2>${link}</div>`;
 }
 
+function dishVisual(dish, className = '', loading = 'lazy') {
+  return dish.image
+    ? `<img class="${className}" src="${h(dish.image)}" alt="" loading="${loading}" decoding="async">`
+    : `<span class="dish-art art-${dish.category} ${className}" aria-hidden="true"><small>${h(categories[dish.category])}</small>${icon(['drinks', 'hot'].includes(dish.category) ? 'sparkle' : 'dumpling', 76)}<em>хаус.</em></span>`;
+}
+
 function productCard(dish, index = 0) {
   return `<article class="product">
     <button type="button" class="product-open" data-action="dish" data-value="${dish.id}" aria-label="${h(dish.title)}, ${money(dish.price)}">
-      <span class="product-image"><img src="${assetUrl('assets/' + dish.id + '.webp')}" alt="" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async"></span>
+      <span class="product-image">${dishVisual(dish, '', index < 4 ? 'eager' : 'lazy')}</span>
       <span class="product-body">
         <span class="product-name">${h(dish.title)}</span>
         <span class="product-description">${h(dish.caption)}</span>
-        <span class="product-bottom"><strong>${money(dish.price)}</strong><span class="product-arrow">${icon('arrow', 19)}</span></span>
+        <span class="product-bottom"><strong>${dish.prices?.length > 1 ? 'от ' : ''}${money(dish.price)}</strong><span class="product-arrow">${icon('arrow', 19)}</span></span>
       </span>
     </button>
   </article>`;
@@ -87,10 +102,11 @@ function home() {
       <p>Пельмени, комбо и ягодный морс<br class="desktop-break"> в двух шагах от МЭИ.</p>
     </div>
     <div class="hero-art">
-      <img class="hero-food" src="${assetUrl('assets/hero-pelmeni.webp')}" alt="Горячие пельмени со сметаной и укропом навынос" fetchpriority="high" width="1152" height="768">
+      <div class="hero-bowl"><img class="hero-food" src="${assetUrl('assets/hero-pelmeni-v2.webp')}" alt="Горячие пельмени со сметаной и укропом" fetchpriority="high" width="1536" height="1024">
+        <div class="bowl-brand" aria-hidden="true"><img src="assets/brand-label.svg" alt=""><span>пельмень<br>хаус</span></div></div>
       <div class="hero-heat" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
-    <div class="hero-actions">${navLink(defaultLunchRoute, 'Обед до 400 ₽', 'btn btn-dark hero-lunch', false)}</div>
+    <div class="hero-actions">${navLink(defaultLunchRoute, 'Обед от 309 ₽', 'btn btn-dark hero-lunch', false)}</div>
   </section>
   <div class="home-quick home-quick-single">
     ${gameNightTile()}
@@ -109,16 +125,21 @@ function home() {
   <div id="home-offers">${homeOffers()}</div>
 
   <section class="home-section perk-grid" aria-label="Подбор обеда">
-    <div class="perk perk-picker perk-wide">
+    <div class="perk perk-picker">
       <div class="perk-icon">${icon('menu', 29)}</div>
-      <div><h2>Собери обед</h2><p>Выбери бюджет и добавь напиток. Вариантами можно поделиться с друзьями.</p></div>
+      <div><h2>Собери обед</h2><p>Четыре бюджета, готовые комбо и свои сочетания. Найди вкусную перемену.</p></div>
       ${navLink(defaultLunchRoute, 'Выбрать обед', 'btn btn-dark')}
     </div>
+    <div class="perk perk-mood"><div class="perk-icon">${icon('dice', 29)}</div><div><h2>Не знаешь, что взять?</h2><p>Выбери настроение и бюджет. Мы найдём несколько вкусных идей.</p></div>${button('Помоги выбрать', 'picker', 'btn btn-dark', 'dice')}</div>
   </section>`;
 }
 
+function backBar() {
+  return `<div class="back-bar">${button('Назад', 'back', 'back-button', 'back')}<span>Лефортово · Пельмень Хаус</span></div>`;
+}
+
 function pageHeader(title, description, side = '') {
-  return `<div class="page-heading"><div><h1 id="page-title">${title}</h1><p>${description}</p></div>${side}</div>`;
+  return `${backBar()}<div class="page-heading"><div><h1 id="page-title">${title}</h1><p>${description}</p></div>${side}</div>`;
 }
 
 function chips(items, selected, action, label) {
@@ -135,7 +156,7 @@ function filterMenu() {
 
 function menuPage() {
   return `<section class="page">
-    ${pageHeader('Меню', 'Пельмени, обеды, вареники и напитки.', `<div class="menu-actions">
+    ${pageHeader('Меню', 'Твоя классика. И кое-что новое.', `<div class="menu-actions">
       ${navLink(defaultLunchRoute, 'Обед по бюджету', 'btn btn-orange')}
       ${button('Помоги выбрать', 'picker', 'btn btn-outline', 'dice')}</div>`)}
     <div class="menu-tools">
@@ -143,14 +164,14 @@ function menuPage() {
       ${chips(categories, state.category, 'category', 'Категории меню')}
     </div>
     <div class="product-grid menu-products" id="menu-results" aria-live="polite">${filterMenu()}</div>
-    <div class="page-note"><p>В приложении — подборка из меню кафе. Цены и наличие уточняй при заказе.</p>${externalLink(cafe.order, 'Заказать онлайн', 'text-link')}</div>
+    <div class="page-note"><p>Меню сверено с карточкой кафе 10 декабря 2026. Варианты порций, цены и наличие уточняй в кафе.</p>${externalLink(cafe.source, 'Меню в Яндекс Картах', 'text-link')}</div>
   </section>`;
 }
 
 function lunchItem(dish) {
   return `<button type="button" class="lunch-item" data-action="dish" data-value="${dish.id}">
-    <img src="${assetUrl('assets/' + dish.id + '.webp')}" alt="" width="180" height="135">
-    <span><strong>${h(dish.title)}</strong><small>${money(dish.price)}</small></span>
+    ${dishVisual(dish)}
+    <span><strong>${h(dish.title)}</strong><small class="lunch-caption">${h(dish.caption)}</small><small>${money(dish.price)}</small></span>
     ${icon('chevron', 18)}</button>`;
 }
 
@@ -162,7 +183,7 @@ function lunchResult() {
       ${lunchItem(chosen.meal)}${chosen.drink ? lunchItem(chosen.drink) : ''}
     </div>
     <aside class="lunch-check">
-      <p class="lunch-check-label">Стоимость обеда</p>
+      <p class="lunch-check-label">${chosen.ready ? 'ГОТОВЫЙ НАБОР · НАПИТОК ВНУТРИ' : 'ТВОЁ СОЧЕТАНИЕ'}</p>
       <strong class="lunch-total">${money(chosen.total)}</strong>
       <p>${left ? `Ещё ${money(left)} в запасе` : 'Ровно в бюджет'}</p>
       <div class="lunch-check-actions">
@@ -176,20 +197,30 @@ function lunchPage() {
   const { budget, mode } = state.lunch;
   const choices = Object.fromEntries(lunchBudgets.map(value => [value, money(value)]));
   return `<section class="page lunch-page">
-    ${pageHeader('Обед по бюджету', 'Выбери сумму и собери обед из меню кафе.')}
+    ${pageHeader('Обед по бюджету', 'Вкусно по твоим правилам. Всё в пределах бюджета.')}
     <div class="lunch-controls">
       <div><span>Сколько потратим?</span>${chips(choices, String(budget), 'lunch-budget', 'Бюджет обеда')}</div>
-      <div><span>Добавим напиток?</span>${chips({ drink: 'С напитком', meal: 'Только блюдо' }, mode, 'lunch-mode', 'Состав обеда')}</div>
+      <div><span>Как соберём?</span>${chips({ combo: 'Готовые наборы', drink: 'Блюдо + напиток', meal: 'Только блюдо' }, mode, 'lunch-mode', 'Состав обеда')}</div>
     </div>
     <div class="lunch-result" id="lunch-result" aria-live="polite">${lunchResult()}</div>
-    <div class="page-note"><p>Заказ можно сделать в кафе или на сайте.</p>${externalLink(cafe.order, 'Заказать онлайн', 'text-link')}</div>
+    <div id="lunch-alternatives">${lunchAlternatives()}</div>
+    <div class="page-note"><p>Это подбор из меню, без скидки за сочетание. Заказ — в кафе или на сайте.</p>${externalLink(cafe.order, 'Заказать онлайн', 'text-link')}</div>
   </section>`;
+}
+
+function lunchAlternatives() {
+  const { options, chosen } = state.lunch;
+  const start = Math.floor(Math.max(0, options.indexOf(chosen)) / 6) * 6;
+  return `<section class="lunch-more"><div class="section-heading"><h2>Есть ещё варианты</h2><span>${options.length} в бюджете</span></div>
+    <div class="lunch-option-grid">${options.slice(start, start + 6).map((plan, index) => `<button type="button" class="lunch-option ${plan === chosen ? 'is-selected' : ''}" data-action="choose-lunch" data-value="${start + index}" aria-pressed="${plan === chosen}">
+      <span>${plan.ready ? 'Готовый набор' : plan.drink ? '+ ' + h(plan.drink.title) : h(categories[plan.meal.category])}</span><strong>${h(plan.meal.title)}</strong><b>${money(plan.total)}</b></button>`).join('')}</div></section>`;
 }
 
 function setLunch(next) {
   state.lunch = next;
   history.replaceState(null, '', '#' + lunchRoute(next));
   document.querySelector('#lunch-result').innerHTML = lunchResult();
+  document.querySelector('#lunch-alternatives').innerHTML = lunchAlternatives();
 }
 
 function empty(iconName, title, copy, action = '') {
@@ -205,7 +236,9 @@ function filterOffers() {
 
 function offersPage() {
   return `<section class="page">
-    ${pageHeader('Акции', 'Предложения для студентов, соседей и гостей кафе.')}
+    ${pageHeader('Повод зайти', 'Готовые комбо из меню и кое-что для хорошей компании.')}
+    <div class="offer-grid menu-deals">${['value-combo', 'house-box', 'bright-combo'].map(id => productCard(menu.find(dish => dish.id === id))).join('')}</div>
+    <p class="offers-note">Наборы по ценам меню. Новые акции появятся здесь после объявления в кафе.</p>
     ${chips({ ...audiences, all: 'Все акции' }, state.audience, 'audience', 'Кому подойдёт акция')}
     <div class="offer-grid all-offers" id="offer-results" aria-live="polite">${filterOffers()}</div>
   </section>`;
@@ -233,7 +266,7 @@ function render() {
   document.body.dataset.screen = state.tab;
   main.innerHTML = ({
     home, menu: menuPage, offers: offersPage, lunch: lunchPage,
-    'game-night': () => gameNightPage(tableDeck.current),
+    'game-night': () => backBar() + gameNightPage(tableDeck.current),
   })[state.tab]();
   updateNav();
   renderFooter();
@@ -256,9 +289,11 @@ function showToast(message) {
 
 function openSheet(name, title, content, image = '', value = '') {
   const alreadyOpen = sheet.open;
+  if (alreadyOpen && sheet.dataset.kind !== name) sheetTrail.push({ kind: sheet.dataset.kind, html: sheetContent.innerHTML, scroll: sheet.scrollTop, opener: document.activeElement });
   if (!alreadyOpen) modalOpener = document.activeElement;
   sheet.dataset.kind = name;
   sheetContent.innerHTML = `<div class="sheet-grip"></div>
+    <button type="button" class="sheet-back back-button" data-action="back">${icon('back', 18)}Назад</button>
     <button type="button" class="sheet-close icon-btn" data-action="close" aria-label="Закрыть">${icon('close')}</button>
     ${name === 'offer' ? `<div class="brand coupon-brand" aria-hidden="true"><img src="${assetUrl('assets/logo.webp')}" alt="" width="46" height="46"><span>пельмень<br>хаус</span></div>` : ''}
     ${image ? `<div class="sheet-image"><img src="${h(image)}" alt=""></div>` : ''}
@@ -271,9 +306,10 @@ function openSheet(name, title, content, image = '', value = '') {
 function showDish(id) {
   const dish = menu.find(item => item.id === id);
   if (!dish) return;
-  openSheet('dish', h(dish.title), `<p class="sheet-copy">${h(dish.caption)}</p><strong class="sheet-price">${money(dish.price)}</strong>
-    <div class="sheet-actions">${externalLink(cafe.order, 'Заказать на сайте', 'btn btn-dark')}</div>`,
-    assetUrl('assets/' + id + '.webp'), id);
+  openSheet('dish', h(dish.title), `<div class="dish-detail-visual">${dishVisual(dish)}</div><p class="sheet-copy">${h(dish.caption)}</p>
+    <strong class="sheet-price">${dish.prices?.length > 1 ? dish.prices.map(money).join(' / ') : money(dish.price)}</strong>
+    ${dish.prices?.length > 1 ? '<p class="portion-note">В меню есть два варианта цены. Размер порции уточняй в кафе или в полном меню.</p>' : ''}
+    <div class="sheet-actions">${externalLink(cafe.order, 'Заказать на сайте', 'btn btn-dark')}</div>`);
 }
 
 function offerTerms(offer) {
@@ -312,22 +348,35 @@ function showLocation() {
     ${externalLink(cafe.map, 'На карте', 'btn btn-outline')}</div>`, assetUrl('assets/venue2.webp'));
 }
 
-const moods = {
-  budget: { label: 'До 400 ₽', select: dish => dish.price <= 400 && ['pelmeni', 'lunch', 'vareniki', 'soup'].includes(dish.category) },
-  filling: { label: 'Хочу сытно', select: dish => dish.category === 'lunch' && dish.id !== 'two' },
-  new: { label: 'Что-то необычное', select: dish => ['deer', 'berry', 'coco', 'tom-yum', 'royal'].includes(dish.id) },
-};
+function showPicker(mood = pickerMood, budget = pickerBudget, redraw = true) {
+  pickerMood = Object.hasOwn(moods, mood) ? mood : 'any';
+  pickerBudget = [350, 400, 500, 600].includes(Number(budget)) ? Number(budget) : 0;
+  if (redraw || !pickerDraw) pickerDraw = picker.draw(pickerMood, pickerBudget);
+  const { result, count } = pickerDraw;
+  openSheet('picker', 'Что тебе хочется?', `<p class="sheet-copy">${moods[pickerMood].reason}.</p>
+    ${chips(Object.fromEntries(Object.entries(moods).map(([id, mood]) => [id, mood.label])), pickerMood, 'mood', 'Настроение')}
+    <p class="picker-label">И уложиться в…</p>
+    ${chips({ 350: '350 ₽', 400: '400 ₽', 500: '500 ₽', 600: '600 ₽', any: 'Без лимита' }, pickerBudget ? String(pickerBudget) : 'any', 'picker-budget', 'Бюджет рекомендации')}
+    <div class="picker-results">${result.length ? result.map(dish => `<button type="button" class="picker-result" data-action="dish" data-value="${dish.id}">
+      ${dishVisual(dish)}<span><strong>${h(dish.title)}</strong><span>${money(dish.price)}</span></span>${icon('chevron', 23)}</button>`).join('') : empty('menu', 'Поменяем условия?', 'С этим бюджетом подходящих блюд нет. Выбери другую сумму или настроение.')}</div>
+    <p class="portion-note">${count ? 'Подходит ' + count + ' позиций из меню. Состав и порцию можно уточнить в карточке.' : pickerMood === 'company' ? 'Сеты на компанию стоят от 789 ₽.' : 'Попробуй другой бюджет или настроение.'}</p>
+    ${count > result.length ? button('Ещё идеи', 'picker-next', 'btn btn-dark', 'refresh') : ''}`);
+}
 
-function showPicker(mood = '') {
-  const previous = state.pickerResult;
-  const options = mood ? menu.filter(moods[mood].select) : [];
-  const pool = options.filter(dish => dish.id !== previous?.id);
-  state.pickerResult = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
-  const result = state.pickerResult;
-  openSheet('picker', 'Что по настроению?', `<p class="sheet-copy">Выбери, чего хочется сейчас.</p>
-    ${chips(Object.fromEntries(Object.entries(moods).map(([id, mood]) => [id, mood.label])), mood, 'mood', 'Настроение')}
-    ${result ? `<button type="button" class="picker-result" data-action="dish" data-value="${result.id}">
-      <img src="${assetUrl('assets/' + result.id + '.webp')}" alt=""><span><strong>${h(result.title)}</strong><span>${money(result.price)}</span></span>${icon('arrow', 23)}</button>` : ''}`);
+function goBack() {
+  if (sheet.open) {
+    const previous = sheetTrail.pop();
+    if (previous) {
+      sheet.dataset.kind = previous.kind;
+      sheetContent.innerHTML = previous.html;
+      sheet.scrollTop = previous.scroll;
+      (previous.opener?.isConnected ? previous.opener : sheet.querySelector('.sheet-back')).focus();
+    } else sheet.close();
+    return;
+  }
+  returning = true;
+  focusNextRoute = true;
+  location.hash = routeTrail.pop() || 'home';
 }
 
 async function copy(text) {
@@ -381,6 +430,10 @@ function readRoute() {
 }
 
 function route() {
+  const currentRoute = location.hash.slice(1) || 'home';
+  if (!returning && lastRoute && currentRoute !== lastRoute) routeTrail.push(lastRoute);
+  returning = false;
+  lastRoute = currentRoute;
   const route = readRoute();
   if (sheet.open) sheet.close();
   state.tab = route.tab;
@@ -412,12 +465,20 @@ document.addEventListener('click', async event => {
   const { action, value } = trigger.dataset;
   try {
     switch (action) {
+      case 'back': goBack(); break;
       case 'location': showLocation(); break;
       case 'dish': showDish(value); break;
       case 'offer': showOffer(value); break;
       case 'close': sheet.close(); break;
       case 'picker': showPicker(); break;
       case 'mood': showPicker(value); break;
+      case 'picker-budget': showPicker(pickerMood, Number(value)); break;
+      case 'picker-next': showPicker(); break;
+      case 'choose-lunch': {
+        const chosen = state.lunch.options[Number(value)];
+        if (chosen) { setLunch({ ...state.lunch, chosen }); document.querySelector(`[data-action="choose-lunch"][data-value="${value}"]`)?.focus(); }
+        break;
+      }
       case 'copy-offer': {
         const offer = state.offers.find(item => item.id === value);
         if (offer?.code) await copy(offer.code);
@@ -463,6 +524,7 @@ main.addEventListener('input', event => {
 sheet.addEventListener('click', event => { if (event.target === sheet) sheet.close(); });
 sheet.addEventListener('close', () => {
   if (sheet.open) return;
+  sheetTrail.length = 0;
   document.body.classList.remove('has-dialog');
   if (readRoute().offer) history.replaceState(null, '', '#offers');
   if (modalOpener?.isConnected) modalOpener.focus({ preventScroll: true });

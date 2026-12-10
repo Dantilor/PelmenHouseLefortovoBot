@@ -30,7 +30,7 @@ function walk(dir) {
   });
 }
 
-for (const file of ['content.js', 'core.js', 'app.js', 'lunch.js', 'game-night.js', 'index.html', 'styles.css', 'game-night.css']) {
+for (const file of ['content.js', 'core.js', 'app.js', 'lunch.js', 'game-night.js', 'picker.js', 'index.html', 'styles.css', 'game-night.css']) {
   check(`файл dist/${file}`, existsSync(join(dist, file)));
 }
 check('workflow GitHub Pages', existsSync(join(root, '.github/workflows/pages.yml')));
@@ -48,7 +48,7 @@ for (const file of walk(dist).filter(path => /\.(js|html|css)$/.test(path))) {
   }
 }
 
-for (const file of ['app.js', 'core.js', 'lunch.js', 'game-night.js', 'content.js']) {
+for (const file of ['app.js', 'core.js', 'lunch.js', 'game-night.js', 'picker.js', 'content.js']) {
   const result = spawnSync(process.execPath, ['--check', join(dist, file)], { cwd: root, encoding: 'utf8' });
   check(`синтаксис ${file}`, result.status === 0, (result.stderr || '').trim());
 }
@@ -58,7 +58,8 @@ check('меню не пустое', Array.isArray(content.menu) && content.menu.
 check('акции описаны в content.js', Array.isArray(content.offers) && content.offers.length > 0);
 check('есть опубликованные акции', content.offers.some(offer => offer.state === 'published'));
 for (const dish of content.menu) {
-  check(`картинка ${dish.id}.webp`, existsSync(join(dist, 'assets', `${dish.id}.webp`)));
+  check(`визуал ${dish.id}`, !dish.image || existsSync(join(dist, dish.image)));
+  check(`цена ${dish.id}`, Number.isSafeInteger(dish.price) && dish.price > 0);
 }
 check('шрифты локальные', existsSync(join(dist, 'assets', 'fonts.css')) && existsSync(join(dist, 'assets', 'rubik-cyrillic.woff2')));
 
@@ -73,7 +74,7 @@ await new Promise((resolve, reject) => {
   setTimeout(() => reject(new Error('таймаут запуска')), 5000);
 });
 
-const pages = ['/', '/index.html', '/app.js', '/content.js', '/styles.css', '/assets/logo.webp', '/assets/fonts.css'];
+const pages = ['/', '/index.html', '/app.js', '/content.js', '/styles.css', '/assets/logo.webp', '/assets/brand-label.svg', '/assets/hero-pelmeni-v2.webp', '/assets/fonts.css'];
 for (const path of pages) {
   const response = await fetch(base + path);
   check(`HTTP ${path}`, response.ok, String(response.status));
@@ -158,7 +159,7 @@ if (edgePath) {
   check('подпапка: base указывает на /pelmen-house/', subHref.includes(subPrefix + '/'), subHref);
   check('подпапка: главная отрисована', subTitle.includes('Горячая'), subTitle);
   const hero = await send('Runtime.evaluate', { expression: 'document.querySelector(".hero-food")?.currentSrc || document.querySelector(".hero-food")?.src || ""', returnByValue: true });
-  check('подпапка: картинка героя из /pelmen-house/assets/', String(hero.result.value).includes(subPrefix + '/assets/hero-pelmeni.webp'), hero.result.value);
+  check('подпапка: картинка героя из /pelmen-house/assets/', String(hero.result.value).includes(subPrefix + '/assets/hero-pelmeni-v2.webp'), hero.result.value);
   await send('Page.navigate', { url: subBase + subPrefix + '/#menu' });
   await new Promise(r => setTimeout(r, 900));
   const menuOk = await send('Runtime.evaluate', { expression: 'location.hash === "#menu" && !!document.querySelector("#menu-results .product")', returnByValue: true });

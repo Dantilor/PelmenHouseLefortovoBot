@@ -6,6 +6,7 @@
   "description": "Статическая витрина «Пельмень Хаус» для Telegram и браузера",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "check": "node scripts/check-static.mjs"
+    "check": "node scripts/check-static.mjs",
+    "test": "node --test scripts/test-selection.mjs"
   }
 }
