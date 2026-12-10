@@ -1,4 +1,4 @@
-import { menu } from './content.js?v=20261210';
+import { menu } from './content.js?v=20261210photos';
 
 export const moods = {
   any: { label: 'Удиви меня', reason: 'Новый повод попробовать что-то из меню', select: dish => ['pelmeni', 'signature', 'vareniki', 'lunch', 'soup', 'tasting'].includes(dish.category) },

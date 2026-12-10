@@ -65,3 +65,26 @@ for (const mood of Object.keys(moods)) test(`подбор ${mood}: фильтр�
 test('пустой подбор возвращает пустую колоду, а не случайное дорогое блюдо', () => {
   assert.deepEqual(createPicker().draw('company', 350), { result: [], count: 0 });
 });
+
+test('у всех блюд есть локальная фотография из карточки московской точки', async () => {
+  const { readFile, stat } = await import('node:fs/promises');
+  const manifest = JSON.parse(await readFile(new URL('../design/menu-photo-sources.json', import.meta.url), 'utf8'));
+  assert.equal(manifest.organization, '65943987479');
+  assert.equal(manifest.photos.length, menu.length);
+  for (const dish of menu) {
+    const photo = manifest.photos.find(p => p.id === dish.id);
+    assert.ok(photo && photo.image === dish.image);
+    assert.ok(photo.source.startsWith('https://avatars.mds.yandex.net/get-sprav-products/'));
+    assert.ok(photo.width >= 200 && photo.height >= 200);
+    assert.ok((await stat(new URL('../dist/' + dish.image, import.meta.url))).size > 500);
+  }
+});
+test('рекламные подборки ссылаются на реальные наборы с ценой и условиями', async () => {
+  const { campaigns } = await import('../dist/content.js');
+  assert.equal(new Set(campaigns.map(c => c.id)).size, campaigns.length);
+  for (const campaign of campaigns) {
+    assert.ok(menu.find(d => d.id === campaign.dishId)?.includesDrink);
+    assert.ok(campaign.conditions.length >= 3);
+    assert.ok(!Object.hasOwn(campaign, 'price'));
+  }
+});

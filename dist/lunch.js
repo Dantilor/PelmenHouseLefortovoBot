@@ -1,4 +1,4 @@
-import { menu } from './content.js?v=20261210';
+import { menu } from './content.js?v=20261210photos';
 
 export const lunchBudgets = [350, 400, 500, 600];
 export const defaultLunchRoute = 'lunch/400/combo';

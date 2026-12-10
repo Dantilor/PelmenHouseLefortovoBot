@@ -1,11 +1,11 @@
 import {
   assetUrl, audienceName, audiences, escapeHtml as h, isLive, mediaSource, money, pageLink, safeId, safeTheme,
   shortDate, siteBasePath, startRoute,
-} from './core.js?v=20261210';
-import { cafe, categories, icon, menu, offers as contentOffers, tabs } from './content.js?v=20261210';
-import { createPicker, moods } from './picker.js?v=20261210';
-import { defaultLunchRoute, lunchBudgets, lunchRoute, selectLunch } from './lunch.js?v=20261210';
-import { createTableDeck, gameCardFaces, gameNightPage, gameNightTile } from './game-night.js?v=20261210';
+} from './core.js?v=20261210photos';
+import { cafe, campaigns, categories, icon, menu, offers as contentOffers, tabs } from './content.js?v=20261210photos';
+import { createPicker, moods } from './picker.js?v=20261210photos';
+import { defaultLunchRoute, lunchBudgets, lunchRoute, selectLunch } from './lunch.js?v=20261210photos';
+import { createTableDeck, gameCardFaces, gameNightPage, gameNightTile } from './game-night.js?v=20261210photos';
 
 const main = document.querySelector('#main');
 const sheet = document.querySelector('#sheet');
@@ -87,12 +87,26 @@ function offerCard(offer) {
   </article>`;
 }
 
+function studentBanner() {
+  return `<section class="student-banner" aria-label="Вкусная перемена">
+    <div class="student-banner-copy"><span class="campaign-eyebrow">Твоё место в Лефортове</span><h2>Заходи<br>на вкусную<br>перемену.</h2>
+      <p>Пельмени, любимый напиток и время выдохнуть. Выбирай, что тебе по вкусу.</p>
+      ${navLink(defaultLunchRoute, 'Найти свой обед', 'btn btn-dark', false)}</div>
+    <figure><img src="assets/student-campaign.webp" alt="Промоиллюстрация: девушка с ягодным напитком и пельменями" loading="lazy" width="1122" height="1402"></figure>
+  </section>`;
+}
+
+function campaignCard(campaign) {
+  const dish = menu.find(item => item.id === campaign.dishId);
+  return `<article class="campaign-card"><button type="button" data-action="campaign" data-value="${campaign.id}">
+    <span class="campaign-photo">${dishVisual(dish)}<b>${money(dish.price)}</b></span>
+    <span class="campaign-card-copy"><span class="campaign-eyebrow">${h(campaign.eyebrow)} · набор из меню</span><strong>${h(campaign.title)}</strong><span>${h(campaign.benefit)}</span><small>Состав и условия ${icon('chevron', 16)}</small></span>
+  </button></article>`;
+}
+
 function homeOffers() {
-  const offers = state.offers.slice(0, 2);
-  return offers.length ? `<section class="home-section">
-    ${sectionHeader('Повод зайти', navLink('offers', 'Все акции'))}
-    <div class="offer-grid home-offers">${offers.map(offerCard).join('')}</div>
-  </section>` : '';
+  return `<section class="home-section">${sectionHeader('Повод заглянуть', navLink('offers', 'Все предложения'))}
+    ${studentBanner()}<div class="campaign-grid">${campaigns.map(campaignCard).join('')}</div></section>`;
 }
 
 function home() {
@@ -236,12 +250,27 @@ function filterOffers() {
 
 function offersPage() {
   return `<section class="page">
-    ${pageHeader('Повод зайти', 'Готовые комбо из меню и кое-что для хорошей компании.')}
-    <div class="offer-grid menu-deals">${['value-combo', 'house-box', 'bright-combo'].map(id => productCard(menu.find(dish => dish.id === id))).join('')}</div>
-    <p class="offers-note">Наборы по ценам меню. Новые акции появятся здесь после объявления в кафе.</p>
-    ${chips({ ...audiences, all: 'Все акции' }, state.audience, 'audience', 'Кому подойдёт акция')}
-    <div class="offer-grid all-offers" id="offer-results" aria-live="polite">${filterOffers()}</div>
+    ${pageHeader('Повод зайти', 'Для твоей перемены, вечера дома и встречи с друзьями.')}
+    ${studentBanner()}
+    <div class="section-heading campaign-heading"><h2>Три повода. Твой выбор.</h2></div>
+    <div class="campaign-grid">${campaigns.map(campaignCard).join('')}</div>
+    <p class="offers-note">Наборы по ценам меню кафе. Состав и условия — в каждой карточке. Новые акции объявим здесь после согласования.</p>
+    <div class="offer-grid all-offers" id="offer-results" aria-live="polite">${state.offers.map(offerCard).join('')}</div>
   </section>`;
+}
+
+function showCampaign(id) {
+  const campaign = campaigns.find(item => item.id === id);
+  if (!campaign) return;
+  const dish = menu.find(item => item.id === campaign.dishId);
+  openSheet('campaign', h(campaign.title), `<div class="dish-detail-visual">${dishVisual(dish)}</div>
+    <span class="campaign-eyebrow">${h(campaign.eyebrow)} · набор из меню</span>
+    <p class="campaign-dish-name">${h(dish.title)}</p><strong class="sheet-price">${money(dish.price)}</strong>
+    <p class="sheet-copy">${h(campaign.copy)}</p><h3 class="campaign-conditions-title">Состав и условия</h3>
+    <ul class="campaign-conditions">${campaign.conditions.map(text => `<li>${h(text)}</li>`).join('')}</ul>
+    <div class="sheet-actions">${externalLink(cafe.order, 'Заказать на сайте', 'btn btn-dark')}
+    ${campaign.id === 'company-menu' ? navLink('game-night', 'Игры за столом', 'btn btn-outline', false) : ''}
+    ${button('Как дойти', 'location', 'btn btn-outline', 'pin')}</div>`);
 }
 
 function updateNav() {
@@ -469,6 +498,7 @@ document.addEventListener('click', async event => {
       case 'location': showLocation(); break;
       case 'dish': showDish(value); break;
       case 'offer': showOffer(value); break;
+      case 'campaign': showCampaign(value); break;
       case 'close': sheet.close(); break;
       case 'picker': showPicker(); break;
       case 'mood': showPicker(value); break;

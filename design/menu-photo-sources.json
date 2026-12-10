@@ -1,0 +1,820 @@
+{
+  "checkedAt": "2026-12-10",
+  "organization": "65943987479",
+  "address": "Москва, Красноказарменная, 15к1",
+  "source": "https://yandex.com/maps/org/pelmen_house/65943987479/menu/",
+  "photos": [
+    {
+      "id": "americano",
+      "image": "assets/menu-americano.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/9896919/2a000001a1ab3ef89ec7f94545e8f255c295/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "americano-double",
+      "image": "assets/menu-americano-double.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21168328/2a000001a1ab3ef915c8748cb62cb59ffa66/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "apple-juice",
+      "image": "assets/menu-apple-juice.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19300642/2a000001a03ee3de41b66d03f1b9ecc1a85b/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "bacon",
+      "image": "assets/menu-bacon.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17791271/2a0000019cfacbb1b0b8b784dbf9faf93da1/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "bbq",
+      "image": "assets/menu-bbq.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019cf4722d3b2971af2ba7ff617ffd/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "berry",
+      "image": "assets/menu-berry.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/5567679/2a000001a03ee3dfa1c4c5318ca5ac2c1d12/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "blue-chaos",
+      "image": "assets/menu-blue-chaos.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21114146/2a000001a1c73ef84d0414ea55252af88bb0/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "borsch",
+      "image": "assets/menu-borsch.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19300642/2a000001a1ab4ae4f17c16897c4d9f4fc9f9/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "breakfast-two",
+      "image": "assets/menu-breakfast-two.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21168328/2a000001a1ab29eb0c01647b0ad807e8a725/M_height",
+      "width": 382,
+      "height": 300
+    },
+    {
+      "id": "bright-combo",
+      "image": "assets/menu-bright-combo.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19253181/2a000001a1ab29ed8d31d682e7c873595951/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "broth",
+      "image": "assets/menu-broth.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019bd05e2d89c7a5546295d1d18db2/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "bun",
+      "image": "assets/menu-bun.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019cf47230b425b62ce8eb137031da/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "caesar",
+      "image": "assets/menu-caesar.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019cf47228564ba957da716ce96f9e/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "caesar-sauce",
+      "image": "assets/menu-caesar-sauce.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019cf4722beb87ae2ff328455d7842/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "cappuccino-large",
+      "image": "assets/menu-cappuccino-large.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21168328/2a000001a1ab3ef915c8748cb62cb59ffa66/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "cappuccino-small",
+      "image": "assets/menu-cappuccino-small.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/9896919/2a000001a1ab3ef89ec7f94545e8f255c295/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "cheese",
+      "image": "assets/menu-cheese.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019bcac89a948b5591831ed2b329b4/M_height",
+      "width": 299,
+      "height": 300
+    },
+    {
+      "id": "cheese-sauce",
+      "image": "assets/menu-cheese-sauce.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19861719/2a0000019cf4722e22c8b5925641a4930ff3/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "chicken",
+      "image": "assets/menu-chicken.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/2805495/2a0000019bcac894dc93cfaddb694ad1dda1/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "chicken-cheese",
+      "image": "assets/menu-chicken-cheese.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21065090/2a000001a1c73ef8380a978e2cade23d8153/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "chicken-extra",
+      "image": "assets/menu-chicken-extra.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019cfacbb1e8013103cda3175f87a4/M_height",
+      "width": 386,
+      "height": 300
+    },
+    {
+      "id": "chicken-soup",
+      "image": "assets/menu-chicken-soup.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/20222640/2a000001a03ee3de4a1f202ac43b842ab3c7/M_height",
+      "width": 250,
+      "height": 300
+    },
+    {
+      "id": "classic",
+      "image": "assets/menu-classic.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/4079840/2a0000019bcac89289b098473f6bc0d6eabf/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "coco",
+      "image": "assets/menu-coco.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21065090/2a000001a1c73ef86de87ac3cbfc89c32ac7/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "cocoa",
+      "image": "assets/menu-cocoa.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/5235338/2a000001a1ab3ef991bde418be54fd9ce0f4/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "cola",
+      "image": "assets/menu-cola.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019bd05e2c98a4be1b17892b386292/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "cola-zero",
+      "image": "assets/menu-cola-zero.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019bd05e2c98a4be1b17892b386292/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "condensed",
+      "image": "assets/menu-condensed.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019cf4722e0abd4783b30685ac45ed/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "crab-salad",
+      "image": "assets/menu-crab-salad.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19253181/2a0000019bcac891f1518e359446e52ac16b/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "cranberry-brew",
+      "image": "assets/menu-cranberry-brew.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21065090/2a000001a1ab4ae4f2b5d888bef8de90b235/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "cranberry-lemonade",
+      "image": "assets/menu-cranberry-lemonade.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/9896919/2a000001a1ab3efa27ab0ff16b7f35b8a342/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "crazy-crunch",
+      "image": "assets/menu-crazy-crunch.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21114146/2a000001a1c73ef82756ef07259796e7925c/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "croutons",
+      "image": "assets/menu-croutons.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019bcac89043fa65735db559bfb48d/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "cucumber",
+      "image": "assets/menu-cucumber.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19861719/2a0000019cf4722ee156e3a657195480b1e8/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "deer",
+      "image": "assets/menu-deer.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19253181/2a0000019bd05e2c13c7ee91a552888e00e0/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "deer-special",
+      "image": "assets/menu-deer-special.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21065090/2a000001a1c73ef88058a0f4c008b29b05d7/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "duck",
+      "image": "assets/menu-duck.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/5235338/2a000001a03ee3e07e6d2fbed1829accd92d/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "espresso",
+      "image": "assets/menu-espresso.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/9896919/2a000001a1ab3ef89ec7f94545e8f255c295/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "espresso-double",
+      "image": "assets/menu-espresso-double.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21168328/2a000001a1ab3ef915c8748cb62cb59ffa66/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "evening-set",
+      "image": "assets/menu-evening-set.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/9896919/2a000001a1ab29ec5f850c20a46f9ff3bfdc/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "family-stock",
+      "image": "assets/menu-family-stock.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21065090/2a000001a1ab29ece154db47e8b11714e0d1/M_height",
+      "width": 375,
+      "height": 300
+    },
+    {
+      "id": "filling-combo",
+      "image": "assets/menu-filling-combo.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21168328/2a000001a1ab29ec12ae1bf5f65c4d08061d/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "first-taste",
+      "image": "assets/menu-first-taste.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17791271/2a000001a1ab29e9fbb3aac78c48a6dafe3a/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "fish",
+      "image": "assets/menu-fish.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/16345524/2a000001a03ee3dee61d9e0bc4ec696483b1/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "fish-cod",
+      "image": "assets/menu-fish-cod.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/20222640/2a000001a03ee3e03c25b1b0e2f2c7fce816/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "five-tastes",
+      "image": "assets/menu-five-tastes.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19253181/2a000001a1ab29eabd94b94671626c79ebc7/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "full-lunch",
+      "image": "assets/menu-full-lunch.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21168328/2a000001a1ab29ea9a33249d31f8e6bf9624/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "full-meat",
+      "image": "assets/menu-full-meat.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/20222640/2a0000019cf47228e81c89bef3063d6d8ef0/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "happy-breakfast",
+      "image": "assets/menu-happy-breakfast.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19253181/2a000001a1ab29ea96d474f63660460645f8/M_height",
+      "width": 311,
+      "height": 300
+    },
+    {
+      "id": "home-snack",
+      "image": "assets/menu-home-snack.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/20980284/2a000001a1c73ef874e2eac8172a837d6dc9/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "house-box",
+      "image": "assets/menu-house-box.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21687418/2a000001a1c73ef814c7f92200a8f071e417/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "house-hot",
+      "image": "assets/menu-house-hot.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17791271/2a0000019cf4722c0ce49d4aa738e3570a7b/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "house-party",
+      "image": "assets/menu-house-party.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/13009487/2a000001a1ab29ecc35e896705e4f8f2fa75/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "house-trio",
+      "image": "assets/menu-house-trio.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/5235338/2a000001a1ab29ea27413a68a35814dad16f/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "italian",
+      "image": "assets/menu-italian.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/2805495/2a0000019bcac8912e7964587b70653319b3/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "jam",
+      "image": "assets/menu-jam.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019cf4722ed8b5bf5b8c35da0c7259/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "ketchup",
+      "image": "assets/menu-ketchup.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019cf4722aa4e488f2e4254515be15/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "kids-set",
+      "image": "assets/menu-kids-set.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019cf47231b642c07285f5242ff247/M_height",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "id": "kin-dza",
+      "image": "assets/menu-kin-dza.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/2805495/2a0000019bcac8978e7451534870c1464e1d/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "kola-soup",
+      "image": "assets/menu-kola-soup.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21687418/2a000001a1ab4ae542d11771a98e6d1a1a73/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "latte-large",
+      "image": "assets/menu-latte-large.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17791271/2a000001a1ab3ef937c1ca2ea3f42df5f272/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "latte-small",
+      "image": "assets/menu-latte-small.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/5567679/2a000001a1ab3ef9baa00dcb0c51e9df8913/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "lemon",
+      "image": "assets/menu-lemon.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17712810/2a0000019bcac898e699570ca89d3ceabc60/M_height",
+      "width": 301,
+      "height": 300
+    },
+    {
+      "id": "lime-soda",
+      "image": "assets/menu-lime-soda.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17712810/2a0000019bd05e2d29e9495ba705e4e1f9fd/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "lingonade",
+      "image": "assets/menu-lingonade.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17791271/2a000001a1ab3ef95b9d49c8c7ff484f643f/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "lingonberry-brew",
+      "image": "assets/menu-lingonberry-brew.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/944742/2a000001a1ab4ae57083b93f179db44f9d8e/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "lingonberry-sauce",
+      "image": "assets/menu-lingonberry-sauce.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019cf4722ed8b5bf5b8c35da0c7259/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "liver",
+      "image": "assets/menu-liver.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19253181/2a0000019cf47228ee7065c92d2024157909/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "lunch",
+      "image": "assets/menu-lunch.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/944742/2a000001a1ab29edaeebb7ba8fe32f874d38/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "lunch-country",
+      "image": "assets/menu-lunch-country.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19300642/2a000001a1c73ef846c631169f8366b773f8/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "mayo",
+      "image": "assets/menu-mayo.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019cf4722e0abd4783b30685ac45ed/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "meat-jackpot",
+      "image": "assets/menu-meat-jackpot.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21168328/2a000001a1c73ef882808f80b4aa6bd4b59d/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "meat-stock",
+      "image": "assets/menu-meat-stock.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/13009487/2a000001a1ab29ea4a7f862bd86745fa74ce/M_height",
+      "width": 375,
+      "height": 300
+    },
+    {
+      "id": "morning-charge",
+      "image": "assets/menu-morning-charge.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/13009487/2a000001a1ab29ec1d02c4dd7d201e941580/M_height",
+      "width": 375,
+      "height": 300
+    },
+    {
+      "id": "morning-full",
+      "image": "assets/menu-morning-full.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/13009487/2a000001a1ab29ecec5c25ce8f14c515bad7/M_height",
+      "width": 375,
+      "height": 300
+    },
+    {
+      "id": "morning-north",
+      "image": "assets/menu-morning-north.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21168328/2a000001a1ab29eb79a80d6ab97f4a552ef4/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "mors",
+      "image": "assets/menu-mors.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19253181/2a000001a1ab3efa13520a0215e86af7e0e3/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "mulled",
+      "image": "assets/menu-mulled.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21065090/2a000001a1ab4ae548ed5aa67d70923fe6c5/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "mushroom-cream",
+      "image": "assets/menu-mushroom-cream.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019cf4722beb87ae2ff328455d7842/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "mustard",
+      "image": "assets/menu-mustard.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19861719/2a0000019cf4722e22c8b5925641a4930ff3/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "north-assortment",
+      "image": "assets/menu-north-assortment.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/944742/2a000001a1ab29ed32176f268479bb7b4967/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "north-kiss",
+      "image": "assets/menu-north-kiss.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/13009487/2a000001a1ab29ea3952021a9ae92f3be9fd/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "north-snack",
+      "image": "assets/menu-north-snack.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21065090/2a000001a1c73ef8421cf7b19d7a3f951226/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "north-stock",
+      "image": "assets/menu-north-stock.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/5567679/2a000001a1ab29ecef0a514fe5983a64bfdc/M_height",
+      "width": 375,
+      "height": 300
+    },
+    {
+      "id": "onion-fries",
+      "image": "assets/menu-onion-fries.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/20222640/2a0000019cf4722d87086c179a4744e999bf/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "orange-juice",
+      "image": "assets/menu-orange-juice.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/2805495/2a000001a03ee3dffd34c7b84c1594f58829/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "orange-soda",
+      "image": "assets/menu-orange-soda.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/10118156/2a000001a03ee3de50f223938537749e9ce1/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "pea-soup",
+      "image": "assets/menu-pea-soup.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17791271/2a000001a1ab4ae563ce9de620a4d7967494/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "pesto",
+      "image": "assets/menu-pesto.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19861719/2a0000019cf4722c76092a6ae9a9cefb53fd/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "potato",
+      "image": "assets/menu-potato.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/2805495/2a0000019bcac896029d222ebd959d9894c1/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "proper-lunch",
+      "image": "assets/menu-proper-lunch.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21168328/2a000001a1ab29eb89e2e08cf4b43fd4a39b/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "rabbit",
+      "image": "assets/menu-rabbit.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019bd05e2aa72da88e337f06fbe967/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "raspberry",
+      "image": "assets/menu-raspberry.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/12411943/2a000001a03ee3df93888570b44317479f2d/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "raspberry-brew",
+      "image": "assets/menu-raspberry-brew.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21168328/2a000001a1ab4ae530a721f76b2d833e7eab/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "raspberry-lemonade",
+      "image": "assets/menu-raspberry-lemonade.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17791271/2a000001a1ab3ef9a4bf4a11d1976208f87f/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "raspberry-sunrise",
+      "image": "assets/menu-raspberry-sunrise.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19300642/2a000001a1ab29ea74a6814970c0b61b6788/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "rich-green",
+      "image": "assets/menu-rich-green.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19300642/2a000001a03ee3defc9631859a95eab51935/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "rich-lemon",
+      "image": "assets/menu-rich-lemon.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/13944716/2a000001a03ee3ddff6c1bb93a06dfd20834/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "royal",
+      "image": "assets/menu-royal.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21065090/2a000001a1c73ef84af68b979df535d7bab9/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "sour-cream",
+      "image": "assets/menu-sour-cream.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019cf4722e0abd4783b30685ac45ed/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "soy",
+      "image": "assets/menu-soy.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019cf4722d3b2971af2ba7ff617ffd/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "sriracha",
+      "image": "assets/menu-sriracha.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17763327/2a0000019cf4722d16b3162f045b723fadb8/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "syrniki-chill",
+      "image": "assets/menu-syrniki-chill.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/1356083/2a000001a1ab29eaf46bed1285d029e3cff1/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "syrup",
+      "image": "assets/menu-syrup.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/9896919/2a000001a1ab4ae5457cade6cd6eb28c14af/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "taiga-black",
+      "image": "assets/menu-taiga-black.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19300642/2a000001a1ab4ae4fc51aa5069ccb25e1cdc/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "taiga-green",
+      "image": "assets/menu-taiga-green.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/21065090/2a000001a1ab4ae50db0491ed76d430e7696/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "tartar",
+      "image": "assets/menu-tartar.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19861719/2a0000019cf4722ae484156fa8eb1322227c/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "teriyaki",
+      "image": "assets/menu-teriyaki.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019cf4722d3b2971af2ba7ff617ffd/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "tomato-juice",
+      "image": "assets/menu-tomato-juice.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/5235338/2a000001a03ee3de85cabdbffc4e8b80ad0a/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "turkey",
+      "image": "assets/menu-turkey.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/12411943/2a000001a03ee3e0445fcdb757db02b06d89/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "two",
+      "image": "assets/menu-two.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/13009487/2a000001a1ab29ea74c66632dd5c2b3db053/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "value-combo",
+      "image": "assets/menu-value-combo.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17791271/2a000001a1ab29eb982b92b9a7d0afbce9d0/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "vegetable-salad",
+      "image": "assets/menu-vegetable-salad.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17700615/2a0000019bcac891d3fb2f434aed3c337e1c/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "vinegar",
+      "image": "assets/menu-vinegar.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/19861719/2a0000019cf4722af56eeab01598b2bcac8f/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "water-sparkling",
+      "image": "assets/menu-water-sparkling.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/17712810/2a0000019bd05e2c970a5302a61c62b98e29/M_height",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "water-still",
+      "image": "assets/menu-water-still.webp",
+      "source": "https://avatars.mds.yandex.net/get-sprav-products/13944716/2a0000019bd05e2e50b02b88e06b064bfbfb/M_height",
+      "width": 299,
+      "height": 300
+    }
+  ]
+}

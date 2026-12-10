@@ -51,7 +51,7 @@ export const menu = [
     "title": "Классика жанра",
     "caption": "Пельмени с говядиной и свининой",
     "price": 360,
-    "image": "assets/classic.webp",
+    "image": "assets/menu-classic.webp",
     "prices": [
       360,
       490
@@ -63,7 +63,7 @@ export const menu = [
     "title": "Побег из курятника",
     "caption": "Пельмени с курицей",
     "price": 320,
-    "image": "assets/chicken.webp",
+    "image": "assets/menu-chicken.webp",
     "prices": [
       320,
       470
@@ -75,7 +75,7 @@ export const menu = [
     "title": "Полный фарш",
     "caption": "Пельмени со свининой",
     "price": 340,
-    "image": "assets/full-meat.webp",
+    "image": "assets/menu-full-meat.webp",
     "prices": [
       340,
       490
@@ -87,7 +87,7 @@ export const menu = [
     "title": "Куриная нежность",
     "caption": "Пельмени с куриной печенью",
     "price": 290,
-    "image": "",
+    "image": "assets/menu-liver.webp",
     "prices": [
       290,
       420
@@ -99,7 +99,7 @@ export const menu = [
     "title": "Синяя птица",
     "caption": "Пельмени с индейкой",
     "price": 440,
-    "image": "",
+    "image": "assets/menu-turkey.webp",
     "prices": [
       440,
       640
@@ -111,7 +111,7 @@ export const menu = [
     "title": "Рыбный замес",
     "caption": "Пельмени с рыбой и крабовыми палочками",
     "price": 430,
-    "image": "",
+    "image": "assets/menu-fish.webp",
     "prices": [
       430,
       610
@@ -123,7 +123,7 @@ export const menu = [
     "title": "Кин-дза-дза",
     "caption": "Пельмени с бараниной, говядиной и кинзой",
     "price": 420,
-    "image": "",
+    "image": "assets/menu-kin-dza.webp",
     "prices": [
       420,
       580
@@ -135,7 +135,7 @@ export const menu = [
     "title": "Кроличья нора",
     "caption": "Пельмени с кроликом",
     "price": 430,
-    "image": "",
+    "image": "assets/menu-rabbit.webp",
     "prices": [
       430,
       620
@@ -147,7 +147,7 @@ export const menu = [
     "title": "Северный олень",
     "caption": "Пельмени с олениной",
     "price": 490,
-    "image": "assets/deer.webp",
+    "image": "assets/menu-deer.webp",
     "prices": [
       490,
       690
@@ -159,7 +159,7 @@ export const menu = [
     "title": "Утиные истории",
     "caption": "Пельмени с уткой и говядиной",
     "price": 460,
-    "image": "",
+    "image": "assets/menu-duck.webp",
     "prices": [
       460,
       650
@@ -171,7 +171,7 @@ export const menu = [
     "title": "С треской и лососем",
     "caption": "Пельмени с треской, лососем и крабовыми палочками",
     "price": 430,
-    "image": "",
+    "image": "assets/menu-fish-cod.webp",
     "prices": []
   },
   {
@@ -180,7 +180,7 @@ export const menu = [
     "title": "Бульбашики",
     "caption": "Вареники с картошкой",
     "price": 210,
-    "image": "assets/potato.webp",
+    "image": "assets/menu-potato.webp",
     "prices": [
       210,
       320
@@ -192,7 +192,7 @@ export const menu = [
     "title": "Итальянский дворик",
     "caption": "Вареники с томатами",
     "price": 310,
-    "image": "",
+    "image": "assets/menu-italian.webp",
     "prices": [
       310,
       430
@@ -204,7 +204,7 @@ export const menu = [
     "title": "Северная ягода",
     "caption": "Вареники с брусникой",
     "price": 290,
-    "image": "assets/berry.webp",
+    "image": "assets/menu-berry.webp",
     "prices": [
       290,
       410
@@ -216,7 +216,7 @@ export const menu = [
     "title": "Малиновое облако",
     "caption": "Вареники с малиной",
     "price": 230,
-    "image": "",
+    "image": "assets/menu-raspberry.webp",
     "prices": [
       230,
       340
@@ -228,7 +228,7 @@ export const menu = [
     "title": "Коко в шубе",
     "caption": "Куриные пельмени — 15 шт., шампиньоны в сливках и лук фри",
     "price": 570,
-    "image": "assets/coco.webp"
+    "image": "assets/menu-coco.webp"
   },
   {
     "id": "royal",
@@ -236,7 +236,7 @@ export const menu = [
     "title": "Царские",
     "caption": "«Классика жанра» — 15 шт., бекон и лук фри",
     "price": 570,
-    "image": "assets/royal.webp"
+    "image": "assets/menu-royal.webp"
   },
   {
     "id": "meat-jackpot",
@@ -244,7 +244,7 @@ export const menu = [
     "title": "Мясной куш",
     "caption": "Жареные пельмени со свининой — 15 шт., BBQ, американская горчица, релиш и лук фри",
     "price": 520,
-    "image": ""
+    "image": "assets/menu-meat-jackpot.webp"
   },
   {
     "id": "blue-chaos",
@@ -252,7 +252,7 @@ export const menu = [
     "title": "Синий переполох",
     "caption": "«Синяя птица» — 15 шт., соус и сыр",
     "price": 630,
-    "image": ""
+    "image": "assets/menu-blue-chaos.webp"
   },
   {
     "id": "lunch-country",
@@ -260,7 +260,7 @@ export const menu = [
     "title": "Деревенский вайб",
     "caption": "«Бульбашики» — 12 шт., бекон, жареный лук и лук фри",
     "price": 370,
-    "image": ""
+    "image": "assets/menu-lunch-country.webp"
   },
   {
     "id": "deer-special",
@@ -268,7 +268,7 @@ export const menu = [
     "title": "Северный олень · авторская подача",
     "caption": "Пельмени — 15 шт., брусничный соус, брусника, зелень и сметана",
     "price": 690,
-    "image": ""
+    "image": "assets/menu-deer-special.webp"
   },
   {
     "id": "value-combo",
@@ -276,7 +276,7 @@ export const menu = [
     "title": "Выгодное комбо",
     "caption": "«Куриная нежность» — 10 шт. и ягодный морс",
     "price": 349,
-    "image": "",
+    "image": "assets/menu-value-combo.webp",
     "includesDrink": true
   },
   {
@@ -285,7 +285,7 @@ export const menu = [
     "title": "Яркое комбо",
     "caption": "«Синяя птица» — 10 шт., соус на выбор и брусничный лимонад",
     "price": 599,
-    "image": "",
+    "image": "assets/menu-bright-combo.webp",
     "includesDrink": true
   },
   {
@@ -294,7 +294,7 @@ export const menu = [
     "title": "Сытное комбо",
     "caption": "«Полный фарш» — 15 шт., драники «Домашние» — 2 шт. и чай — 200 мл",
     "price": 699,
-    "image": "",
+    "image": "assets/menu-filling-combo.webp",
     "includesDrink": true
   },
   {
@@ -303,7 +303,7 @@ export const menu = [
     "title": "Лёгкий ход",
     "caption": "«Побег из курятника» — 10 шт., куриный бульон и ягодный морс",
     "price": 449,
-    "image": "assets/lunch.webp",
+    "image": "assets/menu-lunch.webp",
     "includesDrink": true
   },
   {
@@ -312,7 +312,7 @@ export const menu = [
     "title": "Обед как надо",
     "caption": "«Классика жанра» — 10 шт., борщ и ягодный морс",
     "price": 699,
-    "image": "",
+    "image": "assets/menu-proper-lunch.webp",
     "includesDrink": true
   },
   {
@@ -321,7 +321,7 @@ export const menu = [
     "title": "По-полной",
     "caption": "«Мясной куш» — 15 шт., гороховый суп, крабовый салат и малиновый взвар — 300 мл",
     "price": 1099,
-    "image": "",
+    "image": "assets/menu-full-lunch.webp",
     "includesDrink": true
   },
   {
@@ -330,7 +330,7 @@ export const menu = [
     "title": "Хаус Бокс",
     "caption": "«Полный фарш» — 10 шт., соус на выбор и ягодный морс. Навынос",
     "price": 429,
-    "image": "",
+    "image": "assets/menu-house-box.webp",
     "includesDrink": true
   },
   {
@@ -339,7 +339,7 @@ export const menu = [
     "title": "Бешеный хруст",
     "caption": "Драники «Бешеный хруст» и ягодный морс",
     "price": 339,
-    "image": "",
+    "image": "assets/menu-crazy-crunch.webp",
     "includesDrink": true
   },
   {
@@ -348,7 +348,7 @@ export const menu = [
     "title": "Чикен-Чиз",
     "caption": "Драники «Чикен-чиз» и ягодный морс",
     "price": 359,
-    "image": "",
+    "image": "assets/menu-chicken-cheese.webp",
     "includesDrink": true
   },
   {
@@ -357,7 +357,7 @@ export const menu = [
     "title": "Домашний",
     "caption": "Драники со сметаной, крабовый салат и таёжный чай — 200 мл",
     "price": 529,
-    "image": "",
+    "image": "assets/menu-home-snack.webp",
     "includesDrink": true
   },
   {
@@ -366,7 +366,7 @@ export const menu = [
     "title": "Северный",
     "caption": "Драники с лососем, овощной салат и латте — 200 мл",
     "price": 849,
-    "image": "",
+    "image": "assets/menu-north-snack.webp",
     "includesDrink": true
   },
   {
@@ -375,7 +375,7 @@ export const menu = [
     "title": "Суп по-кольски",
     "caption": "Суп с мясными пельменями",
     "price": 260,
-    "image": "assets/kola-soup.webp"
+    "image": "assets/menu-kola-soup.webp"
   },
   {
     "id": "pea-soup",
@@ -383,7 +383,7 @@ export const menu = [
     "title": "Гороховый суп",
     "caption": "Суп гороховый",
     "price": 310,
-    "image": ""
+    "image": "assets/menu-pea-soup.webp"
   },
   {
     "id": "borsch",
@@ -391,7 +391,7 @@ export const menu = [
     "title": "Борщ",
     "caption": "Суп борщ",
     "price": 320,
-    "image": ""
+    "image": "assets/menu-borsch.webp"
   },
   {
     "id": "chicken-soup",
@@ -399,7 +399,7 @@ export const menu = [
     "title": "Куриный суп",
     "caption": "Суп куриный",
     "price": 290,
-    "image": ""
+    "image": "assets/menu-chicken-soup.webp"
   },
   {
     "id": "broth",
@@ -407,7 +407,7 @@ export const menu = [
     "title": "Куриный бульон",
     "caption": "Куриный бульон с зеленью",
     "price": 60,
-    "image": "",
+    "image": "assets/menu-broth.webp",
     "sideOnly": true
   },
   {
@@ -416,7 +416,7 @@ export const menu = [
     "title": "Крабовый",
     "caption": "Крабовый салат",
     "price": 240,
-    "image": ""
+    "image": "assets/menu-crab-salad.webp"
   },
   {
     "id": "caesar",
@@ -424,7 +424,7 @@ export const menu = [
     "title": "А-ля цезарь",
     "caption": "Салат «А-ля цезарь»",
     "price": 310,
-    "image": ""
+    "image": "assets/menu-caesar.webp"
   },
   {
     "id": "vegetable-salad",
@@ -432,7 +432,7 @@ export const menu = [
     "title": "Овощной",
     "caption": "Овощной салат",
     "price": 270,
-    "image": ""
+    "image": "assets/menu-vegetable-salad.webp"
   },
   {
     "id": "morning-charge",
@@ -440,7 +440,7 @@ export const menu = [
     "title": "Бодрый заряд",
     "caption": "Блинчики с джемом — 2 шт. и американо — 200 мл",
     "price": 339,
-    "image": "",
+    "image": "assets/menu-morning-charge.webp",
     "includesDrink": true
   },
   {
@@ -449,7 +449,7 @@ export const menu = [
     "title": "Сытный старт",
     "caption": "Омлет с курицей и сыром, оладьи с джемом — 2 шт. и капучино — 200 мл",
     "price": 639,
-    "image": "",
+    "image": "assets/menu-morning-full.webp",
     "includesDrink": true
   },
   {
@@ -458,7 +458,7 @@ export const menu = [
     "title": "Северное утро",
     "caption": "Омлет с лососем и сливочным сыром, драники со сметаной — 2 шт. и латте — 200 мл",
     "price": 769,
-    "image": "",
+    "image": "assets/menu-morning-north.webp",
     "includesDrink": true
   },
   {
@@ -467,7 +467,7 @@ export const menu = [
     "title": "Хэппи завтрак",
     "caption": "Сырники — 2 шт., сметана или джем, морс или чай — 200 мл",
     "price": 329,
-    "image": "",
+    "image": "assets/menu-happy-breakfast.webp",
     "includesDrink": true
   },
   {
@@ -476,7 +476,7 @@ export const menu = [
     "title": "Малиновый рассвет",
     "caption": "«Малиновое облако» — 7 шт. и таёжный чай — 200 мл",
     "price": 309,
-    "image": "",
+    "image": "assets/menu-raspberry-sunrise.webp",
     "includesDrink": true
   },
   {
@@ -485,7 +485,7 @@ export const menu = [
     "title": "Северный поцелуй",
     "caption": "«Северная ягода» — 7 шт. и клюквенный взвар — 300 мл",
     "price": 429,
-    "image": "",
+    "image": "assets/menu-north-kiss.webp",
     "includesDrink": true
   },
   {
@@ -494,7 +494,7 @@ export const menu = [
     "title": "Сырники на чилле",
     "caption": "Сырники — 2 шт., сгущённое молоко или сметана и капучино — 200 мл",
     "price": 449,
-    "image": "",
+    "image": "assets/menu-syrniki-chill.webp",
     "includesDrink": true
   },
   {
@@ -503,7 +503,7 @@ export const menu = [
     "title": "Хаус Дуэт",
     "caption": "«Синяя птица» — 10 шт., «Кин-дза-дза» — 10 шт. и два таёжных чая по 200 мл",
     "price": 789,
-    "image": "",
+    "image": "assets/menu-two.webp",
     "includesDrink": true
   },
   {
@@ -512,7 +512,7 @@ export const menu = [
     "title": "Хаус Трио",
     "caption": "«Классика жанра» — 10 шт., «Побег из курятника» — 10 шт., «Бульбашики» — 12 шт. и три морса",
     "price": 919,
-    "image": "",
+    "image": "assets/menu-house-trio.webp",
     "includesDrink": true
   },
   {
@@ -521,7 +521,7 @@ export const menu = [
     "title": "Хаус Пати",
     "caption": "Три вида пельменей по 10 шт., «Итальянский дворик» — 12 шт. и два морса или два чая по 200 мл",
     "price": 1539,
-    "image": "",
+    "image": "assets/menu-house-party.webp",
     "includesDrink": true
   },
   {
@@ -530,7 +530,7 @@ export const menu = [
     "title": "Вечерний сет",
     "caption": "Два вида пельменей по 10 шт., «Итальянский дворик» — 7 шт. и два домашних лимонада",
     "price": 1419,
-    "image": "",
+    "image": "assets/menu-evening-set.webp",
     "includesDrink": true
   },
   {
@@ -539,7 +539,7 @@ export const menu = [
     "title": "Завтрак на двоих",
     "caption": "Два омлета, блинчики с джемом — 2 шт., сырники со сметаной — 2 шт. и два капучино по 200 мл",
     "price": 1299,
-    "image": "",
+    "image": "assets/menu-breakfast-two.webp",
     "includesDrink": true
   },
   {
@@ -548,7 +548,7 @@ export const menu = [
     "title": "Первое знакомство",
     "caption": "Три вида пельменей по 5 шт., соус на выбор и таёжный чай — 200 мл",
     "price": 579,
-    "image": "",
+    "image": "assets/menu-first-taste.webp",
     "includesDrink": true
   },
   {
@@ -557,7 +557,7 @@ export const menu = [
     "title": "Попробуй 5 вкусов",
     "caption": "Пять вкусов пельменей и вареников по 5 шт., соус и ягодный морс",
     "price": 789,
-    "image": "",
+    "image": "assets/menu-five-tastes.webp",
     "includesDrink": true
   },
   {
@@ -566,7 +566,7 @@ export const menu = [
     "title": "Северное ассорти",
     "caption": "«Северный олень» — 10 шт., «Рыбный замес» — 10 шт., «Северная ягода» — 7 шт. и два взвара",
     "price": 1439,
-    "image": "",
+    "image": "assets/menu-north-assortment.webp",
     "includesDrink": true
   },
   {
@@ -575,7 +575,7 @@ export const menu = [
     "title": "Детский сет",
     "caption": "Состав уточняй в кафе",
     "price": 299,
-    "image": ""
+    "image": "assets/menu-kids-set.webp"
   },
   {
     "id": "meat-stock",
@@ -583,7 +583,7 @@ export const menu = [
     "title": "Мясной запас",
     "caption": "«Полный фарш», «Синяя птица», «Утиные истории». Замороженные пельмени, 3 × 0,5 кг",
     "price": 1849,
-    "image": ""
+    "image": "assets/menu-meat-stock.webp"
   },
   {
     "id": "north-stock",
@@ -591,7 +591,7 @@ export const menu = [
     "title": "Северный набор",
     "caption": "«Северный олень», «Рыбный замес», «Северная ягода». Замороженный набор, 3 × 0,5 кг",
     "price": 2269,
-    "image": ""
+    "image": "assets/menu-north-stock.webp"
   },
   {
     "id": "family-stock",
@@ -599,7 +599,7 @@ export const menu = [
     "title": "Семейный запас",
     "caption": "«Классика жанра», «Побег из курятника», «Бульбашики», «Малиновое облако». 4 × 0,5 кг",
     "price": 2149,
-    "image": ""
+    "image": "assets/menu-family-stock.webp"
   },
   {
     "id": "mors",
@@ -607,7 +607,7 @@ export const menu = [
     "title": "Морс",
     "caption": "Ягодный морс",
     "price": 99,
-    "image": "assets/mors.webp"
+    "image": "assets/menu-mors.webp"
   },
   {
     "id": "lingonade",
@@ -615,7 +615,7 @@ export const menu = [
     "title": "Брусничный лимонад",
     "caption": "Домашний лимонад",
     "price": 190,
-    "image": "assets/lingonade.webp"
+    "image": "assets/menu-lingonade.webp"
   },
   {
     "id": "raspberry-lemonade",
@@ -623,7 +623,7 @@ export const menu = [
     "title": "Малина-имбирь",
     "caption": "Домашний лимонад",
     "price": 190,
-    "image": ""
+    "image": "assets/menu-raspberry-lemonade.webp"
   },
   {
     "id": "cranberry-lemonade",
@@ -631,7 +631,7 @@ export const menu = [
     "title": "Клюква-груша",
     "caption": "Домашний лимонад",
     "price": 190,
-    "image": ""
+    "image": "assets/menu-cranberry-lemonade.webp"
   },
   {
     "id": "orange-juice",
@@ -639,7 +639,7 @@ export const menu = [
     "title": "Сок «Добрый» · апельсин",
     "caption": "300 мл",
     "price": 120,
-    "image": ""
+    "image": "assets/menu-orange-juice.webp"
   },
   {
     "id": "apple-juice",
@@ -647,7 +647,7 @@ export const menu = [
     "title": "Сок «Добрый» · яблоко",
     "caption": "300 мл",
     "price": 120,
-    "image": ""
+    "image": "assets/menu-apple-juice.webp"
   },
   {
     "id": "tomato-juice",
@@ -655,7 +655,7 @@ export const menu = [
     "title": "«Добрый» · томатный нектар",
     "caption": "300 мл",
     "price": 120,
-    "image": ""
+    "image": "assets/menu-tomato-juice.webp"
   },
   {
     "id": "orange-soda",
@@ -663,7 +663,7 @@ export const menu = [
     "title": "«Добрый» · апельсин",
     "caption": "500 мл, с витамином",
     "price": 150,
-    "image": ""
+    "image": "assets/menu-orange-soda.webp"
   },
   {
     "id": "lime-soda",
@@ -671,7 +671,7 @@ export const menu = [
     "title": "«Добрый» · лимон-лайм",
     "caption": "500 мл, газированный",
     "price": 150,
-    "image": ""
+    "image": "assets/menu-lime-soda.webp"
   },
   {
     "id": "cola",
@@ -679,7 +679,7 @@ export const menu = [
     "title": "Кола «Добрый»",
     "caption": "500 мл, газированная",
     "price": 150,
-    "image": ""
+    "image": "assets/menu-cola.webp"
   },
   {
     "id": "cola-zero",
@@ -687,7 +687,7 @@ export const menu = [
     "title": "Кола «Добрый» без сахара",
     "caption": "500 мл",
     "price": 150,
-    "image": ""
+    "image": "assets/menu-cola-zero.webp"
   },
   {
     "id": "water-still",
@@ -695,7 +695,7 @@ export const menu = [
     "title": "Вода «Бон Аква»",
     "caption": "500 мл, без газа",
     "price": 100,
-    "image": ""
+    "image": "assets/menu-water-still.webp"
   },
   {
     "id": "water-sparkling",
@@ -703,7 +703,7 @@ export const menu = [
     "title": "Вода «Бон Аква» газированная",
     "caption": "500 мл",
     "price": 100,
-    "image": ""
+    "image": "assets/menu-water-sparkling.webp"
   },
   {
     "id": "rich-green",
@@ -711,7 +711,7 @@ export const menu = [
     "title": "Чай Rich · зелёный",
     "caption": "500 мл",
     "price": 170,
-    "image": ""
+    "image": "assets/menu-rich-green.webp"
   },
   {
     "id": "rich-lemon",
@@ -719,7 +719,7 @@ export const menu = [
     "title": "Чай Rich · чёрный с лимоном",
     "caption": "500 мл",
     "price": 170,
-    "image": ""
+    "image": "assets/menu-rich-lemon.webp"
   },
   {
     "id": "taiga-black",
@@ -727,7 +727,7 @@ export const menu = [
     "title": "Таёжный чай · чёрный",
     "caption": "Чёрный таёжный чай",
     "price": 99,
-    "image": ""
+    "image": "assets/menu-taiga-black.webp"
   },
   {
     "id": "taiga-green",
@@ -735,7 +735,7 @@ export const menu = [
     "title": "Таёжный чай · зелёный",
     "caption": "Зелёный таёжный чай",
     "price": 99,
-    "image": ""
+    "image": "assets/menu-taiga-green.webp"
   },
   {
     "id": "raspberry-brew",
@@ -743,7 +743,7 @@ export const menu = [
     "title": "Малиновый взвар",
     "caption": "Горячий напиток",
     "price": 190,
-    "image": ""
+    "image": "assets/menu-raspberry-brew.webp"
   },
   {
     "id": "cranberry-brew",
@@ -751,7 +751,7 @@ export const menu = [
     "title": "Взвар «Клюква-груша»",
     "caption": "Горячий напиток",
     "price": 190,
-    "image": ""
+    "image": "assets/menu-cranberry-brew.webp"
   },
   {
     "id": "lingonberry-brew",
@@ -759,7 +759,7 @@ export const menu = [
     "title": "Брусничный взвар",
     "caption": "Горячий напиток",
     "price": 190,
-    "image": ""
+    "image": "assets/menu-lingonberry-brew.webp"
   },
   {
     "id": "mulled",
@@ -767,7 +767,7 @@ export const menu = [
     "title": "Глинтвейн",
     "caption": "Состав уточняй в кафе",
     "price": 160,
-    "image": "",
+    "image": "assets/menu-mulled.webp",
     "sideOnly": true
   },
   {
@@ -776,7 +776,7 @@ export const menu = [
     "title": "Эспрессо",
     "caption": "Эспрессо",
     "price": 130,
-    "image": ""
+    "image": "assets/menu-espresso.webp"
   },
   {
     "id": "espresso-double",
@@ -784,7 +784,7 @@ export const menu = [
     "title": "Эспрессо дабл",
     "caption": "Двойной эспрессо",
     "price": 170,
-    "image": ""
+    "image": "assets/menu-espresso-double.webp"
   },
   {
     "id": "americano",
@@ -792,7 +792,7 @@ export const menu = [
     "title": "Американо",
     "caption": "Американо",
     "price": 180,
-    "image": ""
+    "image": "assets/menu-americano.webp"
   },
   {
     "id": "americano-double",
@@ -800,7 +800,7 @@ export const menu = [
     "title": "Американо дабл",
     "caption": "Двойной американо",
     "price": 180,
-    "image": ""
+    "image": "assets/menu-americano-double.webp"
   },
   {
     "id": "cappuccino-small",
@@ -808,7 +808,7 @@ export const menu = [
     "title": "Капучино · 200 мл",
     "caption": "На молоке",
     "price": 220,
-    "image": ""
+    "image": "assets/menu-cappuccino-small.webp"
   },
   {
     "id": "cappuccino-large",
@@ -816,7 +816,7 @@ export const menu = [
     "title": "Капучино · 300 мл",
     "caption": "На молоке",
     "price": 270,
-    "image": ""
+    "image": "assets/menu-cappuccino-large.webp"
   },
   {
     "id": "latte-small",
@@ -824,7 +824,7 @@ export const menu = [
     "title": "Латте · 200 мл",
     "caption": "На молоке",
     "price": 240,
-    "image": ""
+    "image": "assets/menu-latte-small.webp"
   },
   {
     "id": "latte-large",
@@ -832,7 +832,7 @@ export const menu = [
     "title": "Латте · 300 мл",
     "caption": "На молоке",
     "price": 280,
-    "image": ""
+    "image": "assets/menu-latte-large.webp"
   },
   {
     "id": "cocoa",
@@ -840,7 +840,7 @@ export const menu = [
     "title": "Какао",
     "caption": "Горячее какао",
     "price": 160,
-    "image": ""
+    "image": "assets/menu-cocoa.webp"
   },
   {
     "id": "soy",
@@ -848,7 +848,7 @@ export const menu = [
     "title": "Соевый соус",
     "caption": "Добавка к блюду или напитку",
     "price": 30,
-    "image": ""
+    "image": "assets/menu-soy.webp"
   },
   {
     "id": "croutons",
@@ -856,7 +856,7 @@ export const menu = [
     "title": "Сухарики",
     "caption": "Добавка к блюду или напитку",
     "price": 30,
-    "image": ""
+    "image": "assets/menu-croutons.webp"
   },
   {
     "id": "bbq",
@@ -864,7 +864,7 @@ export const menu = [
     "title": "Соус барбекю",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-bbq.webp"
   },
   {
     "id": "bun",
@@ -872,7 +872,7 @@ export const menu = [
     "title": "Булочка",
     "caption": "Добавка к блюду или напитку",
     "price": 30,
-    "image": ""
+    "image": "assets/menu-bun.webp"
   },
   {
     "id": "cheese-sauce",
@@ -880,7 +880,7 @@ export const menu = [
     "title": "Сырный соус",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-cheese-sauce.webp"
   },
   {
     "id": "lingonberry-sauce",
@@ -888,7 +888,7 @@ export const menu = [
     "title": "Брусничный соус",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-lingonberry-sauce.webp"
   },
   {
     "id": "vinegar",
@@ -896,7 +896,7 @@ export const menu = [
     "title": "Уксус",
     "caption": "Добавка к блюду или напитку",
     "price": 30,
-    "image": ""
+    "image": "assets/menu-vinegar.webp"
   },
   {
     "id": "chicken-extra",
@@ -904,7 +904,7 @@ export const menu = [
     "title": "Курица отварная",
     "caption": "Добавка к блюду или напитку",
     "price": 80,
-    "image": ""
+    "image": "assets/menu-chicken-extra.webp"
   },
   {
     "id": "mustard",
@@ -912,7 +912,7 @@ export const menu = [
     "title": "Горчичный соус",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-mustard.webp"
   },
   {
     "id": "mayo",
@@ -920,7 +920,7 @@ export const menu = [
     "title": "Майонез",
     "caption": "Добавка к блюду или напитку",
     "price": 30,
-    "image": ""
+    "image": "assets/menu-mayo.webp"
   },
   {
     "id": "sriracha",
@@ -928,7 +928,7 @@ export const menu = [
     "title": "Острая шрирача",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-sriracha.webp"
   },
   {
     "id": "bacon",
@@ -936,7 +936,7 @@ export const menu = [
     "title": "Жареный бекон",
     "caption": "Добавка к блюду или напитку",
     "price": 80,
-    "image": ""
+    "image": "assets/menu-bacon.webp"
   },
   {
     "id": "house-hot",
@@ -944,7 +944,7 @@ export const menu = [
     "title": "Фирменный острый соус",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-house-hot.webp"
   },
   {
     "id": "cucumber",
@@ -952,7 +952,7 @@ export const menu = [
     "title": "Огуречный соус",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-cucumber.webp"
   },
   {
     "id": "pesto",
@@ -960,7 +960,7 @@ export const menu = [
     "title": "Фирменный песто",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-pesto.webp"
   },
   {
     "id": "caesar-sauce",
@@ -968,7 +968,7 @@ export const menu = [
     "title": "Соус цезарь",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-caesar-sauce.webp"
   },
   {
     "id": "jam",
@@ -976,7 +976,7 @@ export const menu = [
     "title": "Джем «Лесные ягоды»",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-jam.webp"
   },
   {
     "id": "cheese",
@@ -984,7 +984,7 @@ export const menu = [
     "title": "Сыр тёртый",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-cheese.webp"
   },
   {
     "id": "mushroom-cream",
@@ -992,7 +992,7 @@ export const menu = [
     "title": "Сметана с грибами",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-mushroom-cream.webp"
   },
   {
     "id": "condensed",
@@ -1000,7 +1000,7 @@ export const menu = [
     "title": "Сгущённое молоко",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-condensed.webp"
   },
   {
     "id": "teriyaki",
@@ -1008,7 +1008,7 @@ export const menu = [
     "title": "Терияки с кинзой и чесноком",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-teriyaki.webp"
   },
   {
     "id": "lemon",
@@ -1016,7 +1016,7 @@ export const menu = [
     "title": "Лимон",
     "caption": "Добавка к блюду или напитку",
     "price": 10,
-    "image": ""
+    "image": "assets/menu-lemon.webp"
   },
   {
     "id": "onion-fries",
@@ -1024,7 +1024,7 @@ export const menu = [
     "title": "Лук фри",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-onion-fries.webp"
   },
   {
     "id": "tartar",
@@ -1032,7 +1032,7 @@ export const menu = [
     "title": "Соус тартар",
     "caption": "Добавка к блюду или напитку",
     "price": 50,
-    "image": ""
+    "image": "assets/menu-tartar.webp"
   },
   {
     "id": "ketchup",
@@ -1040,7 +1040,7 @@ export const menu = [
     "title": "Кетчуп",
     "caption": "Добавка к блюду или напитку",
     "price": 30,
-    "image": ""
+    "image": "assets/menu-ketchup.webp"
   },
   {
     "id": "sour-cream",
@@ -1048,7 +1048,7 @@ export const menu = [
     "title": "Сметана",
     "caption": "Добавка к блюду или напитку",
     "price": 30,
-    "image": ""
+    "image": "assets/menu-sour-cream.webp"
   },
   {
     "id": "syrup",
@@ -1056,7 +1056,7 @@ export const menu = [
     "title": "Сироп в ассортименте",
     "caption": "Добавка к блюду или напитку",
     "price": 30,
-    "image": ""
+    "image": "assets/menu-syrup.webp"
   }
 ];
 
@@ -1079,7 +1079,7 @@ export const offers = [
   {
     id: 'student-break', title: 'Студенческая перемена', audience: 'student', theme: 'orange',
     benefit: 'Морс в подарок', description: 'В будни с 12:00 до 16:00 при покупке комбо. Покажи студенческий и код на кассе.',
-    code: 'ПЕРЕМЕНА', state: 'draft', startsAt: '', endsAt: '', image: 'assets/lingonade.webp', action: '',
+    code: 'ПЕРЕМЕНА', state: 'draft', startsAt: '', endsAt: '', image: 'assets/student-campaign.webp', action: '',
   },
   {
     id: 'neighbor-dinner', title: 'Соседский ужин', audience: 'neighbor', theme: 'butter',
@@ -1097,6 +1097,22 @@ export const offers = [
     description: 'Пока ждёте заказ, вытяните карточку и сыграйте прямо за столом. Продолжить можно в GameNight Host в Telegram.',
     code: '', state: 'published', startsAt: '', endsAt: '', image: '', action: 'game-night',
   },
+];
+
+/** Рекламные подборки существующих наборов. Цена всегда берётся из menu. */
+export const campaigns = [
+  { id: 'student-menu', title: 'Вкусная перемена', eyebrow: 'Между делами', dishId: 'value-combo',
+    benefit: '10 пельменей + ягодный морс',
+    copy: '«Куриная нежность» и напиток в одном наборе. Остаётся выбрать место за столом.',
+    conditions: ['Цена за весь набор из меню кафе.', 'В составе: пельмени с куриной печенью — 10 шт. и ягодный морс.', 'Наличие и возможные замены уточняй при заказе.'] },
+  { id: 'takeaway-menu', title: 'Хаус с собой', eyebrow: 'По пути домой', dishId: 'house-box',
+    benefit: 'Пельмени, соус и морс',
+    copy: '«Полный фарш» — 10 шт., соус на выбор и ягодный морс. Готовый набор навынос.',
+    conditions: ['Цена за один «Хаус Бокс» из меню кафе.', 'Соус выбирается при заказе из доступных вариантов.', 'Наличие набора и состав замены уточняй в кафе.'] },
+  { id: 'company-menu', title: 'Вместе вкуснее', eyebrow: 'На троих', dishId: 'house-trio',
+    benefit: 'Три блюда + три морса',
+    copy: '«Классика жанра», «Побег из курятника» и «Бульбашики». Собирайте компанию — игру за столом мы уже приготовили.',
+    conditions: ['Цена за весь сет «Хаус Трио».', '«Классика жанра» — 10 шт., куриные пельмени — 10 шт., картофельные вареники — 12 шт. и три морса.', 'Игровая колода открывается в приложении и доступна без покупки сета.', 'Наличие и возможные замены уточняй в кафе.'] },
 ];
 
 /** Нижняя и верхняя навигация витрины */

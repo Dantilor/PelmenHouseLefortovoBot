@@ -1,5 +1,5 @@
-import { escapeHtml as h } from './core.js?v=20261210';
-import { icon } from './content.js?v=20261210';
+import { escapeHtml as h } from './core.js?v=20261210photos';
+import { icon } from './content.js?v=20261210photos';
 
 export const gameNightBot = 'https://t.me/GameNightHostBot';
 
